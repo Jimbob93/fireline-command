@@ -2041,16 +2041,24 @@ function drawStation(b){
 function drawConvicSprite(a,i,walking){
   ctx.save();ctx.rotate(a);
   const stride=walking?Math.sin(elapsed*11+i*.65)*2.2:0;
-  ctx.lineCap='round';ctx.lineWidth=3;ctx.strokeStyle='#e87523';
-  for(const side of [-1,1]){
-    ctx.beginPath();ctx.moveTo(-3,side*2);ctx.lineTo(-7+side*stride,side*2.5);ctx.stroke();
-    ctx.strokeStyle='#29282a';ctx.beginPath();ctx.moveTo(-7+side*stride,side*2.5);ctx.lineTo(-5+side*stride,side*2.5);ctx.stroke();ctx.strokeStyle='#e87523';
+  ctx.lineCap='round';
+  // Black and white striped sleeves and trouser legs, with dark shoes.
+  function stripedLimb(x1,y1,x2,y2,width){
+    const length=Math.hypot(x2-x1,y2-y1);
+    ctx.save();ctx.translate(x1,y1);ctx.rotate(Math.atan2(y2-y1,x2-x1));
+    ctx.fillStyle='#f5f3e8';ctx.fillRect(0,-width/2,length,width);
+    ctx.fillStyle='#16191b';for(let x=.7;x<length;x+=2.2)ctx.fillRect(x,-width/2,Math.min(1.1,length-x),width);
+    ctx.restore();
   }
-  ctx.fillStyle='#f28c28';ctx.fillRect(-4,-3.5,8,7);
-  ctx.strokeStyle='#e87523';ctx.lineWidth=2.5;
-  for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(1,side*3);ctx.lineTo(-1-side*stride,side*5);ctx.stroke();}
-  ctx.fillStyle='#51352d';ctx.fillRect(-2,-3,1,6);
-  ctx.fillStyle='#eee5ce';ctx.fillRect(0,-2,2.5,3);
+  for(const side of [-1,1]){
+    const x=-7+side*stride,y=side*2.5;
+    stripedLimb(-3,side*2,x,y,3);
+    ctx.strokeStyle='#17191a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+1.5,y);ctx.stroke();
+  }
+  for(const side of [-1,1])stripedLimb(1,side*3,-1-side*stride,side*5,2.5);
+  ctx.fillStyle='#f5f3e8';ctx.fillRect(-4,-3.5,8,7);
+  ctx.fillStyle='#16191b';for(const x of [-3.5,-.5,2.5])ctx.fillRect(x,-3.5,1.5,7);
+  ctx.fillStyle='#eee5ce';ctx.fillRect(.4,-2,1.6,2);
   ctx.fillStyle=['#c28f6a','#966749','#d8ac88','#b6825d','#a77554'][i%5];ctx.beginPath();ctx.arc(5,0,3,0,TWO);ctx.fill();
   ctx.fillStyle='#3b302b';ctx.beginPath();ctx.arc(4.2,0,2.6,Math.PI/2,Math.PI*1.5);ctx.fill();
   ctx.restore();
