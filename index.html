@@ -264,7 +264,7 @@ function spawnIncident(incident=wave+1, awardBonus=true){
   generateMap();
   for(const u of units){
     u.perimeter=null;
-    if(u.type==='convictbus'){u.busPark=null;u.busStage='travel';u.busOrder=null;u.busReturning=false;u.mode='move';u.tx=u.x;u.ty=u.y;}
+    if(u.type==='convictbus'){u.busPark=null;u.busStage='travel';u.busOrder=null;u.busReturning=false;u.escapeEvent=null;u.nextEscapeAt=null;u.mode='move';u.tx=u.x;u.ty=u.y;}
     u.commandTask=null;u.manualUntil=0;u.chiefRetreatUntil=0;u.commandScanAt=0;u.chiefReport=null;
     u.route=null;
     u.waterStream=null;
@@ -398,7 +398,7 @@ for(let k=0;k<(gameMode==='sandbox'?sandboxIgnitions:8)&&firstFires.length;k++){
   tile.fire=Math.min(fireBehavior(tile).peak,rand(.45,.9));
 }
 units=[createUnit('Brush Engine 1','engine',36,20),createUnit('Hand Crew 1','crew',38,30)];$('overlay').classList.remove('hidden');$('overlayTitle').textContent='HOLD THE FIRELINE';$('overlayText').textContent='Protect at least 8 of 12 homes through escalating wildfire incidents. See how long your operation can hold. Select a unit, choose an order, then tap the map. Earn unit XP by putting out fires and cutting fresh firebreaks. Scroll the command panel to recruit units and build your base.';$('start').textContent='START INCIDENT';$('pause').textContent='⏸ Pause';$('speed').textContent='1× Speed';$('riskbar').style.width='100%';msg('Incident reported. Watch for wind shifts.');setOrder('attack');refreshUI()}function createUnit(name,type,x,y){return{name,type,x:x*C+C/2,y:y*C+C/2,tx:x*C+C/2,ty:y*C+C/2,water:types[type].capacity,capacity:types[type].capacity,mode:types[type].capacity?'auto':'move',resume:null,health:100,cooldown:0,xp:0}}function setOrder(o){order=o;airDrop=false;buildingMode=null;document.querySelectorAll('[data-build]').forEach(b=>b.classList.remove('selected'));document.querySelectorAll('[data-order]').forEach(b=>b.classList.toggle('selected',b.dataset.order===o));let d={move:'Move: select a destination for your crew or engine.',attack:'Suppress: tap a burning area. Unit will move closer and spray automatically.',break:'Firebreak: tap ground to clear a fuel barrier. Dozers cut a continuous line along their route. Other ground units clear the destination.',refill:'Refill: tap a riverbank or depot to use it, or tap elsewhere for the fastest reachable source.',defend:'Defend: select a position. The unit will hold it and automatically attack nearby fires.'};$('orderDescription').textContent=d[o];refreshUI()}const recruitButtons={convictbus:'convictbus',type1:'type1',type3:'type3',hotshot:'hotshot',heavydozer:'heavydozer',investigator:'investigator',utility:'utility',mobilecommand:'mobilecommand',vlat:'vlat',medical:'medical',reinforce:'engine',crew:'crew',dozer:'dozer',helicopter:'helicopter',tanker:'tanker',heavy:'heavy',scooper:'scooper',tender:'tender',chief:'chief',airattack:'airattack'};
-const recruitDescriptions={"convictbus":"Transports five Convic's. Parks at a safe staging point, unloads them to cut connected one-tile firelines in a tight group, then retrieves them for transport or return to base.","engine":"General-purpose brush engine. Suppresses nearby flames, protects threatened structures, and supplies crews through hoses. Can connect to hydrants.","crew":"Ground firefighters. Suppress flames, cut firebreaks, and mop up smoldering hotspots. Can receive water through supply hoses.","dozer":"Tracked bulldozer. Automatically cuts one-tile-wide containment lines, builds a second perimeter, and reroutes around advancing fire.","helicopter":"Fast aerial water suppression. Attacks while moving and refills from reservoirs or water depots.","tanker":"Fixed-wing aircraft. Lays retardant in partial or full passes to slow fire spread and reinforce containment lines. Reloads at an airport.","heavy":"Larger helicopter with more water and stronger suppression than the standard helicopter.","scooper":"Fast water-dropping aircraft. Refills at the reservoir and makes repeated aerial water drops.","tender":"Mobile water supply. Replenishes nearby engines and crews, then refills its own tank at hydrants, riverbanks or depots.","chief":"Mobile incident commander. Prioritizes threats, coordinates nearby units, water supply and safety. Starts with a 12% ground-unit boost within 6.4 tiles.","airattack":"Airborne coordination aircraft. Circles the incident and helps tankers prioritize nearby drop targets.","type1":"Heavy structure-protection engine. Larger tank and stronger suppression than the brush engine; slower travel.","type3":"Fast wildland engine. Improved tank capacity and suppression compared with the brush engine.","hotshot":"Elite crew inserted by a temporary transport helicopter at your chosen safe landing zone. Cuts wider firebreaks, suppresses fires, mops up hotspots and tires more slowly.","heavydozer":"Heavy tracked dozer. Travels faster than the standard dozer while constructing connected one-tile containment lines.","investigator":"Searches for hidden smoldering hotspots, reveals them and secures nearby hotspots to reduce reignition.","utility":"Field repair truck. Restores nearby damaged ground equipment and helps clear mechanical breakdowns.","mobilecommand":"Expanded incident command vehicle. Coordinates ground resources like a Battalion Chief, with 10.8-tile starting radius and 17% ground-unit boost.","vlat":"Very large retardant aircraft. Carries twice the standard tanker's capacity and makes wider, longer retardant passes.","medical":"Ambulance. Treats nearby handcrews, restores health and reduces fatigue.","airdrop":"Single-use aircraft dispatch. Drops water over a chosen area to suppress flames and wet the ground. Subject to a cooldown."};
+const recruitDescriptions={"convictbus":"Transports five Convic's with an armed deputy. The group cuts connected firelines under supervision. Rare escape attempts trigger a non-graphic shooting event and permanently reduce crew size for the operation.","engine":"General-purpose brush engine. Suppresses nearby flames, protects threatened structures, and supplies crews through hoses. Can connect to hydrants.","crew":"Ground firefighters. Suppress flames, cut firebreaks, and mop up smoldering hotspots. Can receive water through supply hoses.","dozer":"Tracked bulldozer. Automatically cuts one-tile-wide containment lines, builds a second perimeter, and reroutes around advancing fire.","helicopter":"Fast aerial water suppression. Attacks while moving and refills from reservoirs or water depots.","tanker":"Fixed-wing aircraft. Lays retardant in partial or full passes to slow fire spread and reinforce containment lines. Reloads at an airport.","heavy":"Larger helicopter with more water and stronger suppression than the standard helicopter.","scooper":"Fast water-dropping aircraft. Refills at the reservoir and makes repeated aerial water drops.","tender":"Mobile water supply. Replenishes nearby engines and crews, then refills its own tank at hydrants, riverbanks or depots.","chief":"Mobile incident commander. Prioritizes threats, coordinates nearby units, water supply and safety. Starts with a 12% ground-unit boost within 6.4 tiles.","airattack":"Airborne coordination aircraft. Circles the incident and helps tankers prioritize nearby drop targets.","type1":"Heavy structure-protection engine. Larger tank and stronger suppression than the brush engine; slower travel.","type3":"Fast wildland engine. Improved tank capacity and suppression compared with the brush engine.","hotshot":"Elite crew inserted by a temporary transport helicopter at your chosen safe landing zone. Cuts wider firebreaks, suppresses fires, mops up hotspots and tires more slowly.","heavydozer":"Heavy tracked dozer. Travels faster than the standard dozer while constructing connected one-tile containment lines.","investigator":"Searches for hidden smoldering hotspots, reveals them and secures nearby hotspots to reduce reignition.","utility":"Field repair truck. Restores nearby damaged ground equipment and helps clear mechanical breakdowns.","mobilecommand":"Expanded incident command vehicle. Coordinates ground resources like a Battalion Chief, with 10.8-tile starting radius and 17% ground-unit boost.","vlat":"Very large retardant aircraft. Carries twice the standard tanker's capacity and makes wider, longer retardant passes.","medical":"Ambulance. Treats nearby handcrews, restores health and reduces fatigue.","airdrop":"Single-use aircraft dispatch. Drops water over a chosen area to suppress flames and wet the ground. Subject to a cooldown."};
 const unitLimits={
   station:{engine:3,crew:3,dozer:1,tender:1,chief:1,convictbus:1,type1:1,type3:2,hotshot:1,heavydozer:1,investigator:1,utility:1,medical:1},
   hq:{engine:5,crew:5,dozer:2,tender:2,chief:2,convictbus:2,type1:2,type3:3,hotshot:2,heavydozer:2,investigator:1,utility:2,medical:2,mobilecommand:1},
@@ -1272,36 +1272,65 @@ function busBoard(u){
 function busStartWork(u){
   u.busPark={x:u.x,y:u.y,heading:u.heading||0};u.busStage='cutting';u.busWait=0;u.route=null;
 }
+function convictCount(u){return u.convicsRemaining??5;}
+function convictCrewStatus(u,text){return convictCount(u)+" Convic's "+text;}
+function updateDeputy(u,dt){
+  if(!u.busPark)return false;
+  const count=convictCount(u);
+  if(u.escapeEvent){
+    const e=u.escapeEvent;e.age+=dt;
+    if(e.age>=1.2&&!e.resolved){
+      e.resolved=true;u.convicsRemaining=Math.max(0,count-1);
+      msg(u.name+": escape attempt ended in a fatal shooting. "+u.convicsRemaining+" remaining.");
+    }
+    if(e.age>=2.5){u.escapeEvent=null;u.nextEscapeAt=elapsed+90;}
+    return true;
+  }
+  if(!count||u.busStage!=='cutting'||u.mode==='retreat')return false;
+  if(u.nextEscapeAt==null)u.nextEscapeAt=elapsed+60;
+  if(elapsed>=u.nextEscapeAt){
+    u.nextEscapeAt=elapsed+30;
+    if(rnd()<.12){
+      const angle=(u.heading||0)+Math.PI/2;
+      u.escapeEvent={age:0,resolved:false,angle,x:u.x,y:u.y};
+      msg(u.name+": escape attempt reported.");
+      return true;
+    }
+  }
+  return false;
+}
 function updateConvictBus(u,dt,perks,hasFire){
   u.busStage=u.busStage||'travel';
   const walking=Boolean(u.busPark);
   const step=dt*(walking?55:perks.speed);
-  if(hasFire&&groundSafety(u,dt,{...perks,speed:walking?55:perks.speed})){u.busStage='retreat';u.busStatus="5 Convic's retreating";return;}
-  if(u.busStage==='retreat'){busBoard(u);return;}
+  if(hasFire&&groundSafety(u,dt,{...perks,speed:walking?55:perks.speed})){u.busStage='retreat';u.busStatus=convictCrewStatus(u,"retreating");return;}
+  if(u.busStage==='retreat'){u.escapeEvent=null;busBoard(u);return;}
+  if(updateDeputy(u,dt)){u.busStatus=u.escapeEvent?.resolved?'Fatal shooting reported':'Escape attempt · work paused';return;}
+  if(convictCount(u)===0){u.busReturning=true;u.busOrder=null;if(u.busStage!=='boarding'&&u.busPark)busBoard(u);}
   if(!hasFire&&!u.busReturning){u.busReturning=true;u.busOrder=null;busBoard(u);}
-  if(hasFire&&u.busReturning){u.busReturning=false;if(!u.busPark){u.mode='move';u.tx=u.x;u.ty=u.y;}}
+  if(hasFire&&u.busReturning&&convictCount(u)>0){u.busReturning=false;if(!u.busPark){u.mode='move';u.tx=u.x;u.ty=u.y;}}
   if(u.busStage==='boarding'){
     // If the parked bus is threatened, wait in a safe position rather than walk into fire.
     if(!dozerLineSafe(positionTile(u.busPark.x,u.busPark.y))){u.busStatus='Crew sheltering until transport is safe';u.tx=u.x;u.ty=u.y;return;}
     u.tx=u.busPark.x;u.ty=u.busPark.y;moveUnit(u,step);
     if(dist(u.x,u.y,u.tx,u.ty)<=8){u.busPark=null;u.busStage='travel';u.route=null;u.routeGoal=null;u.mode='move';u.tx=u.x;u.ty=u.y;}
-    u.busStatus="5 Convic's returning to bus";return;
+    u.busStatus=convictCrewStatus(u,"returning to bus");return;
   }
-  if(u.busReturning){Object.assign(u,baseAssignment(u));moveUnit(u,step);u.busStatus=dist(u.x,u.y,u.tx,u.ty)<=8?'At base · 5 aboard':'Returning to base · 5 aboard';return;}
+  if(u.busReturning){Object.assign(u,baseAssignment(u));moveUnit(u,step);u.busStatus=dist(u.x,u.y,u.tx,u.ty)<=8?'At base · '+convictCount(u)+' aboard':'Returning to base · '+convictCount(u)+' aboard';return;}
   const order=u.busOrder;
   if(u.busStage==='travel'){
     if(order){
       u.tx=order.x;u.ty=order.y;moveUnit(u,step);
-      u.busStatus="Transporting 5 Convic's";
-      if(dist(u.x,u.y,u.tx,u.ty)<=8){if(order.mode==='break'){if(!dozerLineSafe(positionTile(u.x,u.y))){u.busOrder=null;return;}clearFirebreak(u,0);busStartWork(u);u.busOrder=null;u.mode='move';u.tx=u.x;u.ty=u.y;}else{u.busStatus='Staged · 5 aboard';if(order.mode==='move')u.busOrder=null;}}
+      u.busStatus="Transporting "+convictCount(u)+" Convic's";
+      if(dist(u.x,u.y,u.tx,u.ty)<=8){if(order.mode==='break'){if(!dozerLineSafe(positionTile(u.x,u.y))){u.busOrder=null;return;}clearFirebreak(u,0);busStartWork(u);u.busOrder=null;u.mode='move';u.tx=u.x;u.ty=u.y;}else{u.busStatus='Staged · '+convictCount(u)+' aboard';if(order.mode==='move')u.busOrder=null;}}
       return;
     }
     if(!u.perimeter&&elapsed>=(u.busPlanAt||0)){u.busPlanAt=elapsed+1;planPerimeter(u);}
-    if(!u.perimeter){u.busStatus='Waiting for containment assignment · 5 aboard';return;}
+    if(!u.perimeter){u.busStatus='Waiting for containment assignment · '+convictCount(u)+' aboard';return;}
     const target=positionTile(u.tx,u.ty);
     if(!dozerLineSafe(target)){adaptDozerLine(u);if(!u.perimeter)return;}
     moveUnit(u,step);
-    u.busStatus='Driving to containment line · 5 aboard';
+    u.busStatus='Driving to containment line · '+convictCount(u)+' aboard';
     if(dist(u.x,u.y,u.tx,u.ty)<=8)busStartWork(u);
     else if(rerouteStalledBus(u,dt))return;
     return;
@@ -1310,12 +1339,12 @@ function updateConvictBus(u,dt,perks,hasFire){
     if(!u.perimeter){if(elapsed>=(u.busPlanAt||0)){u.busPlanAt=elapsed+1;planPerimeter(u);}if(!u.perimeter){busBoard(u);return;}}
     adaptDozerLine(u);if(!u.perimeter){busBoard(u);return;}
     moveUnit(u,step);
-    u.busStatus="5 Convic's cutting connected line";
+    u.busStatus=convictCrewStatus(u,"cutting connected line");
     if(dist(u.x,u.y,u.tx,u.ty)>8){rerouteStalledBus(u,dt);return;}
     const t=positionTile(u.tx,u.ty);
     if(positionTile(u.x,u.y)!==t||!dozerLineSafe(t))return;
     u.busWait=(u.busWait||0)+dt;
-    if(u.busWait<.55)return;
+    if(u.busWait<.55*5/Math.max(1,convictCount(u)))return;
     u.busWait=0;
     clearFirebreak(u,0);
     if(!(t.break||t.road||t.water)){busBoard(u);return;}
@@ -2026,6 +2055,21 @@ function drawConvicSprite(a,i,walking){
   ctx.fillStyle='#3b302b';ctx.beginPath();ctx.arc(4.2,0,2.6,Math.PI/2,Math.PI*1.5);ctx.fill();
   ctx.restore();
 }
+function drawDeputy(x,y,a){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);
+  ctx.lineCap='round';ctx.strokeStyle='#354737';ctx.lineWidth=2.6;
+  for(const side of [-1,1]){
+    ctx.beginPath();ctx.moveTo(-2,side*2);ctx.lineTo(-6,side*2.5);ctx.stroke();
+  }
+  ctx.fillStyle='#9b8b62';ctx.fillRect(-4,-3.5,8,7);
+  ctx.fillStyle='#303f35';ctx.fillRect(-4,-1,7,2);
+  ctx.fillStyle='#c8a383';ctx.beginPath();ctx.arc(4.5,0,2.7,0,TWO);ctx.fill();
+  ctx.fillStyle='#596649';ctx.fillRect(2,-3,4,6);
+  ctx.fillStyle='#d8bb58';ctx.fillRect(0,-2,1.5,1.5);
+  // Stylized rifle silhouette, purely decorative.
+  ctx.strokeStyle='#292d2d';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-2,4);ctx.lineTo(9,4);ctx.stroke();
+  ctx.restore();
+}
 function drawConvictBus(u){
   const p=u.busPark||u;
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.heading??0);
@@ -2039,12 +2083,21 @@ function drawConvictBus(u){
   ctx.fillStyle='#4a4c44';ctx.font='bold 4px system-ui';ctx.textAlign='center';ctx.fillText("CONVIC'S",-3,1.5);ctx.restore();
   if(!u.busPark)return;
   const a=u.heading||0,co=Math.cos(a),si=Math.sin(a);
-  for(let i=0;i<5;i++){
-    const offset=(i-2)*4.8,back=-Math.abs(i-2)*2.1;
+  const count=Math.max(0,convictCount(u)-(u.escapeEvent&&!u.escapeEvent.resolved?1:0));
+  for(let i=0;i<count;i++){
+    const center=(count-1)/2,offset=(i-center)*4.8,back=-Math.abs(i-center)*2.1;
     ctx.save();ctx.translate(u.x+back*co-offset*si,u.y+back*si+offset*co);ctx.scale(.52,.52);
     drawConvicSprite(a,i,elapsed-(u.lastWalk??-100)<.12||dist(u.x,u.y,u.tx,u.ty)>8);
     if(u.busStage==='cutting'){ctx.rotate(a);ctx.strokeStyle='#b69b70';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(2,4);ctx.lineTo(9,7+Math.sin(elapsed*9+i)*3);ctx.stroke();ctx.fillStyle='#b6c4c4';ctx.fillRect(8,5+Math.sin(elapsed*9+i)*3,4,3);}
     ctx.restore();
+  }
+  const e=u.escapeEvent;
+  drawDeputy(u.x-12*co,u.y-12*si,a);
+  if(e){
+    const p=Math.min(1,e.age/1.2);
+    const x=e.x+Math.cos(e.angle)*p*27,y=e.y+Math.sin(e.angle)*p*27;
+    if(!e.resolved){ctx.save();ctx.translate(x,y);ctx.scale(.52,.52);drawConvicSprite(e.angle,0,true);ctx.restore();}
+    else if(e.age<2.5){ctx.save();ctx.fillStyle='#d9c9ae';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('!',x,y-5);ctx.restore();}
   }
 }
 function drawSpecialistSprite(u){
