@@ -470,7 +470,7 @@ if(!b){b=document.createElement('button');b.type='button';b.dataset.unit=i;b.onc
 b.className='unit'+(selectedGroup.has(i)?' active':'');b.disabled=u.health<=0;b.setAttribute('aria-pressed',selectedGroup.has(i));
 b.hidden=!!u.aidReleased;
 if(u.type==='convictbus'&&u.name.startsWith('Convict Crew Bus'))u.name=u.name.replace('Convict Crew Bus',"Convic's Crew Bus");
-const status=u.aidReleased?'Returned to department':u.health<=0?'Destroyed':u.type==='convictbus'?(u.busStatus||'Ready · 5 aboard'):u.mode==='aidReturn'?'Returning to home department':u.aidReloadAt?'Reloading at regional airbase':u.type==='tender'&&u.mode!=='retreat'?(u.tenderStatus||'Ready for dispatch'):isFieldSupport(u)&&u.mode!=='retreat'?(u.supportStatus||'Ready for dispatch'):u.type==='chief'&&u.mode!=='retreat'?(u.chiefStatus||'Ready for dispatch'):u.type==='tanker'&&u.airportStage&&u.airportStage!=='flight'?({holding:'Holding · waiting for runway',approach:'Cleared to land',landing:'Landing',parked:u.water<u.capacity?'Refilling in parking bay':'Parked at airport',ready:u.runwayQueuedAt!=null?'Waiting for takeoff clearance':'Parked at airport',taxiOut:'Taxiing to runway',taxiPark:'Taxiing to refill bay',takeoff:'Taking off'}[u.airportStage]):u.type==='tanker'&&u.tankerRun?(u.tankerRun.dropping?'Dropping retardant · ':'En route · ')+u.tankerRun.role:u.type==='tanker'&&u.mode==='auto'?'Searching for assignment':({auto:'Auto response',perimeter:u.detourUntil>elapsed?'Cutting around fire':u.perimeter?.pass===2?'Widening firebreak · pass 2':'Cutting perimeter · pass 1',home:'Returning to base',standby:'At base',defend:'Defending',attack:'Suppressing',break:'Cutting line',refill:'Refilling',retreat:'Emergency retreat'}[u.mode]||'Available');
+const status=u.aidReleased?'Returned to department':u.health<=0?'Destroyed':crewTorchState(u)?(crewTorchState(u).working?'Controlled burn · drip torch active':'En route · carrying drip torch'):u.type==='convictbus'?(u.busStatus||'Ready · 5 aboard'):u.mode==='aidReturn'?'Returning to home department':u.aidReloadAt?'Reloading at regional airbase':u.type==='tender'&&u.mode!=='retreat'?(u.tenderStatus||'Ready for dispatch'):isFieldSupport(u)&&u.mode!=='retreat'?(u.supportStatus||'Ready for dispatch'):u.type==='chief'&&u.mode!=='retreat'?(u.chiefStatus||'Ready for dispatch'):u.type==='tanker'&&u.airportStage&&u.airportStage!=='flight'?({holding:'Holding · waiting for runway',approach:'Cleared to land',landing:'Landing',parked:u.water<u.capacity?'Refilling in parking bay':'Parked at airport',ready:u.runwayQueuedAt!=null?'Waiting for takeoff clearance':'Parked at airport',taxiOut:'Taxiing to runway',taxiPark:'Taxiing to refill bay',takeoff:'Taking off'}[u.airportStage]):u.type==='tanker'&&u.tankerRun?(u.tankerRun.dropping?'Dropping retardant · ':'En route · ')+u.tankerRun.role:u.type==='tanker'&&u.mode==='auto'?'Searching for assignment':({auto:'Auto response',perimeter:u.detourUntil>elapsed?'Cutting around fire':u.perimeter?.pass===2?'Widening firebreak · pass 2':'Cutting perimeter · pass 1',home:'Returning to base',standby:'At base',defend:'Defending',attack:'Suppressing',break:'Cutting line',refill:'Refilling',retreat:'Emergency retreat'}[u.mode]||'Available');
 const value=u.type==='tanker'?'Retardant '+Math.round(100*u.water/u.capacity)+'%':u.capacity?'💧'+Math.round(100*u.water/u.capacity)+'%':'';
 const task=chiefAssignment(u);
 const html=`<span class="symbol">${unitSpec(u).icon}</span><span class="grow"><b>${u.name}</b><small>${task&&u.mode==='auto'?task.kind:status} · HP ${Math.round(u.health)}% · ${u.xp} XP · ${training[rank(u)].label}</small></span><span class="water">${value}</span>`;
@@ -562,7 +562,7 @@ function updateCustomLine(u,dt,perks){
   u.tx=p.x*C+C/2;u.ty=p.y*C+C/2;const before=dist(u.x,u.y,u.tx,u.ty);moveUnit(u,perks.speed*dt);
   if(dist(u.x,u.y,u.tx,u.ty)>8){l.stall=dist(u.x,u.y,u.tx,u.ty)<before-.05?0:(l.stall||0)+dt;if(l.stall>8){u.customLine=null;msg(u.name+' stopped at unreachable line tile.');}return true;}
   l.stall=0;l.work+=dt;if(l.work<(l.burn?2:u.type==='dozer'?.2:.8))return true;
-  if(l.burn){if(!spreadNeighbors.slice(0,4).some(([dx,dy])=>{const n=at(t.x+dx,t.y+dy);return n?.break||n?.road;})){u.customLine=null;return true;}t.everBurned=true;t.burnt=true;t.fuel=0;t.tree=false;t.break=true;t.cutLine=true;t.controlledBurn=true;containmentDirty=true;setXP(u,u.xp+1);}
+  if(l.burn){if(!spreadNeighbors.slice(0,4).some(([dx,dy])=>{const n=at(t.x+dx,t.y+dy);return n?.break||n?.road;})){u.customLine=null;return true;}t.everBurned=true;t.burnt=true;t.fuel=0;t.tree=false;t.break=true;t.cutLine=true;t.controlledBurn=true;t.burnVisualUntil=elapsed+3.5;containmentDirty=true;setXP(u,u.xp+1);}
   else clearFirebreak(u,0);
   l.index++;l.work=0;return true;
 }
@@ -2066,6 +2066,18 @@ function updateWhirls(dt){
 }
 function drawTacticalLayer(){
   ctx.save();
+  // Cosmetic burnout flames fade without entering the wildfire simulation.
+  for(const t of tiles)if(t.controlledBurn&&t.burnVisualUntil>elapsed){
+    const fade=Math.min(1,(t.burnVisualUntil-elapsed)/1.4),x=t.x*C+C/2,y=t.y*C+C/2;
+    ctx.save();ctx.globalAlpha=fade;
+    for(let i=0;i<4;i++){
+      const dx=(i-1.5)*4,dy=Math.sin(i*2.5)*4,flicker=2+2*Math.sin(elapsed*15+i*2);
+      ctx.fillStyle='#ed6527';ctx.beginPath();ctx.moveTo(x+dx-2.5,y+dy+3);ctx.quadraticCurveTo(x+dx-4,y+dy,x+dx+.8,y+dy-5-flicker);ctx.quadraticCurveTo(x+dx+5,y+dy+1,x+dx+2,y+dy+3);ctx.fill();
+      ctx.fillStyle='#ffd36b';ctx.beginPath();ctx.ellipse(x+dx,y+dy+1,1.5,2.5,0,0,TWO);ctx.fill();
+      const p=(elapsed*.7+i/4)%1;ctx.fillStyle='rgba(92,96,88,'+(.2*(1-p))+')';ctx.beginPath();ctx.arc(x+dx+p*5,y+dy-7-p*10,2+p*3,0,TWO);ctx.fill();
+    }
+    ctx.restore();
+  }
   for(const t of tiles)if(t.powerPole){const x=t.x*C+C/2+9,y=t.y*C+C/2;ctx.strokeStyle='#4b4134';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+5);ctx.lineTo(x,y-9);ctx.moveTo(x-5,y-6);ctx.lineTo(x+5,y-6);ctx.stroke();}
   for(const t of tiles)if(t.closed){const x=t.x*C+C/2,y=t.y*C+C/2;ctx.strokeStyle='#ed6a44';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-8);ctx.lineTo(x+8,y+8);ctx.moveTo(x+8,y-8);ctx.lineTo(x-8,y+8);ctx.stroke();}
   for(const v of evacVehicles){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);ctx.fillStyle='#d9e3ef';ctx.fillRect(-9,-4,18,8);ctx.fillStyle='#526773';ctx.fillRect(2,-3,4,6);ctx.fillRect(-6,-3,3,6);ctx.restore();}
@@ -2263,6 +2275,29 @@ function drawSpecialistSprite(u){
   ctx.fillStyle=Math.floor(renderPrev/180)%2?'#ff7450':'#a94432';ctx.fillRect(3,-4,2,8);
   ctx.fillStyle='#fff2c8';ctx.fillRect(length/2-1,-4,1,2);ctx.fillRect(length/2-1,2,1,2);ctx.restore();
 }
+function crewTorchState(u){
+  const line=u.customLine;
+  if(u.type!=='crew'||!line?.burn||!line.points[line.index]||u.health<=0||u.resting||u.carriedBy!=null||['retreat','refill','home','standby'].includes(u.mode)||u.fuelReturning)return null;
+  const p=line.points[line.index],x=p.x*C+C/2,y=p.y*C+C/2;
+  return {working:dist(u.x,u.y,x,y)<=8&&line.work>0};
+}
+function drawDripTorch(state){
+  const swing=state.working?Math.sin(elapsed*9)*1.6:Math.sin(elapsed*5)*.65;
+  ctx.save();ctx.translate(0,7+swing);
+  ctx.strokeStyle='#292b2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-2,0);ctx.lineTo(2,0);ctx.stroke();
+  ctx.fillStyle='#a82d25';ctx.beginPath();ctx.roundRect(-2,0,6,5,1.5);ctx.fill();
+  ctx.fillStyle='#e85c40';ctx.fillRect(-1,1,3,2);
+  ctx.fillStyle='#b9c3c5';ctx.fillRect(3,1,1.8,3);
+  ctx.strokeStyle='#bdc5c4';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(4,2);ctx.lineTo(8,3);ctx.stroke();
+  if(state.working){
+    const flicker=.7+.3*Math.sin(elapsed*23);
+    ctx.fillStyle='rgba(255,147,36,.22)';ctx.beginPath();ctx.arc(9,4,6,0,TWO);ctx.fill();
+    ctx.fillStyle='#ff7626';ctx.beginPath();ctx.moveTo(7,5);ctx.quadraticCurveTo(7,2,10,1-3*flicker);ctx.quadraticCurveTo(13,5,9,7);ctx.fill();
+    ctx.fillStyle='#ffe19a';ctx.beginPath();ctx.ellipse(9,4,1.5,2.3,0,0,TWO);ctx.fill();
+    for(let i=0;i<3;i++){const p=(elapsed*2.4+i/3)%1;ctx.fillStyle='rgba(255,187,76,'+(1-p)+')';ctx.beginPath();ctx.arc(9+p*4,5+p*6,1.3*(1-p)+.4,0,TWO);ctx.fill();}
+  }
+  ctx.restore();
+}
 function drawCrewSprite(u){
   ctx.save();ctx.translate(u.x,u.y);ctx.rotate(u.heading??0);
   const walking=elapsed-(u.lastWalk??-100)<.12;
@@ -2279,6 +2314,7 @@ function drawCrewSprite(u){
   ctx.fillStyle='#bd8a60';ctx.beginPath();ctx.arc(5,0,3,0,TWO);ctx.fill();
   ctx.fillStyle='#f5d45b';ctx.beginPath();ctx.arc(4.5,0,3.5,0,TWO);ctx.fill();
   ctx.fillStyle='#fff0a0';ctx.fillRect(6,-3,2,6);
+  const torch=crewTorchState(u);if(torch)drawDripTorch(torch);
   ctx.restore();
 }
 function drawTankerSprite(u){
