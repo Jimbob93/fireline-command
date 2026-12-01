@@ -89,10 +89,10 @@ button:focus-visible{outline:2px solid #ffd27c;outline-offset:2px}
 #cheatMenu .xp-control label{min-width:66px}
 @media(orientation:portrait){.layout{grid-template-rows:minmax(0,3fr) minmax(0,2.5fr)}.command-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.command-tab{font-size:14px;min-height:40px}.command-tab span{font-size:10px}.menu-notice{max-height:31px}}
 @media(orientation:landscape) and (max-height:640px){.command-tab{padding:4px 1px;min-height:32px;font-size:12px}.command-tab span{font-size:10px}.menu-notice{max-height:30px}}
-.map-zoom{position:absolute;top:8px;right:8px;z-index:5;display:flex;align-items:center;gap:4px;background:#101d25e8;border:1px solid #68818b;border-radius:9px;padding:4px;touch-action:manipulation;pointer-events:auto}.map-zoom button{min-width:34px;min-height:34px;padding:5px 8px;font-size:15px}.map-zoom output{font-size:12px;min-width:40px;text-align:center;color:#ffe0a7;font-weight:700;font-variant-numeric:tabular-nums}.map-zoom button:last-child{font-size:12px}@media(max-height:450px){.map-zoom{top:4px;right:4px}.map-zoom button{min-height:28px;min-width:28px;padding:3px 5px}}</style></head><body><div class="shell"><div class="top"><div><div class="tag">WILDFIRE RESPONSE SIMULATOR</div><div class="brand">🔥 FIRELINE COMMAND <span style="font-size:9px;letter-spacing:0;color:#b4c3be">19 RESOURCE ROSTER</span></div></div><div class="metrics"><div class="metric"><small>Structures saved</small><strong id="saved">0 / 12</strong></div><div class="metric"><small>Burning acres</small><strong id="burning">0</strong></div><div class="metric"><small>Base funds</small><strong id="funds">$700</strong></div><div class="metric"><small>Income / sec</small><strong id="income">+$1.2</strong></div><div class="metric"><small>Incident</small><strong id="wave">1</strong></div><div class="metric"><small>Time</small><strong id="clock">00:00</strong></div></div></div><div class="layout"><div><div class="mapwrap" id="mapwrap"><canvas id="map" width="2000" height="1300" aria-label="Firefighting strategy game map"></canvas><div class="map-zoom" aria-label="Map zoom controls"><button id="mapZoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button><output id="mapZoomLevel" aria-live="polite">100%</output><button id="mapZoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button><button id="mapZoomFit" type="button" title="Fit entire map">Fit</button></div><div class="overlay" id="overlay"><div class="overlay-inner"><div class="big">🚒🌲</div><h1 id="overlayTitle">HOLD THE FIRELINE</h1><p id="overlayText">Protect at least 8 of 12 homes as wildfire incidents get harder.</p><button class="primary" id="start" style="padding:15px 30px;font-size:16px">START INCIDENT</button></div></div></div><div class="footer"><div class="legend"><span><i class="dot" style="background:#e95730"></i>Fire</span><span><i class="dot" style="background:#76b9ee"></i>Water</span><span><i class="dot" style="background:#d7d2ab"></i>Firebreak</span><span><i class="dot" style="background:#f0d9ad"></i>Homes</span></div><div><button id="pause">⏸ Pause</button> <button id="speed">1× Speed</button> <button id="restart">↻ Restart</button> <button id="fullscreen" type="button">⛶ Fullscreen</button><p id="fullHint" role="status" hidden></p></div></div></div><div class="side"><nav class="command-nav" aria-label="Command menu"><button type="button" class="command-tab" data-tab="command" aria-controls="page-command" aria-pressed="true">🎯<span>Command</span></button><button type="button" class="command-tab" data-tab="recruit" aria-controls="page-recruit" aria-pressed="false">🚒<span>Recruit</span></button><button type="button" class="command-tab" data-tab="build" aria-controls="page-build" aria-pressed="false">🏗<span>Build</span></button><button type="button" class="command-tab" data-tab="tactics" aria-controls="page-tactics" aria-pressed="false">🗺<span>Tactics</span></button><button type="button" class="command-tab" data-tab="cheats" aria-controls="page-cheats" aria-pressed="false">⚙<span>Cheats</span></button><button type="button" class="command-tab" data-tab="settings" aria-controls="page-settings" aria-pressed="false">☰<span>Settings</span></button></nav><div id="menuNotice" class="menu-notice" role="status"></div><div class="command-scroll"><section class="command-page" id="page-command" data-page="command" ><div class="panel"><h3>Orders</h3><div class="actions"><button data-order="move">➤ Move</button><button data-order="attack" class="selected">💦 Suppress</button><button data-order="break">⛏ Cut Line</button><button data-order="refill">🚰 Refill</button><button data-order="defend" class="wide">🛡 Defend Location</button></div><div id="orderDescription" class="tips" style="margin-top:10px">Move: select a destination for your crew or engine.</div></div><details class="panel response-units" open>
+.map-zoom{position:absolute;top:8px;right:8px;z-index:5;display:flex;align-items:center;gap:4px;background:#101d25e8;border:1px solid #68818b;border-radius:9px;padding:4px;touch-action:manipulation;pointer-events:auto}.map-zoom button{min-width:34px;min-height:34px;padding:5px 8px;font-size:15px}.map-zoom output{font-size:12px;min-width:40px;text-align:center;color:#ffe0a7;font-weight:700;font-variant-numeric:tabular-nums}.map-zoom button:last-child{font-size:12px}@media(max-height:450px){.map-zoom{top:4px;right:4px}.map-zoom button{min-height:28px;min-width:28px;padding:3px 5px}}</style></head><body><div class="shell"><div class="top"><div><div class="tag">WILDFIRE RESPONSE SIMULATOR</div><div class="brand">🔥 FIRELINE COMMAND <span style="font-size:9px;letter-spacing:0;color:#b4c3be">BATTALION COMMAND</span></div></div><div class="metrics"><div class="metric"><small>Structures saved</small><strong id="saved">0 / 12</strong></div><div class="metric"><small>Burning acres</small><strong id="burning">0</strong></div><div class="metric"><small>Base funds</small><strong id="funds">$700</strong></div><div class="metric"><small>Income / sec</small><strong id="income">+$1.2</strong></div><div class="metric"><small>Incident</small><strong id="wave">1</strong></div><div class="metric"><small>Time</small><strong id="clock">00:00</strong></div></div></div><div class="layout"><div><div class="mapwrap" id="mapwrap"><canvas id="map" width="2000" height="1300" aria-label="Firefighting strategy game map"></canvas><div class="map-zoom" aria-label="Map zoom controls"><button id="mapZoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button><output id="mapZoomLevel" aria-live="polite">100%</output><button id="mapZoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button><button id="mapZoomFit" type="button" title="Fit entire map">Fit</button></div><div class="overlay" id="overlay"><div class="overlay-inner"><div class="big">🚒🌲</div><h1 id="overlayTitle">HOLD THE FIRELINE</h1><p id="overlayText">Protect at least 8 of 12 homes as wildfire incidents get harder.</p><button class="primary" id="start" style="padding:15px 30px;font-size:16px">START INCIDENT</button></div></div></div><div class="footer"><div class="legend"><span><i class="dot" style="background:#e95730"></i>Fire</span><span><i class="dot" style="background:#76b9ee"></i>Water</span><span><i class="dot" style="background:#d7d2ab"></i>Firebreak</span><span><i class="dot" style="background:#f0d9ad"></i>Homes</span></div><div><button id="pause">⏸ Pause</button> <button id="speed">1× Speed</button> <button id="restart">↻ Restart</button> <button id="fullscreen" type="button">⛶ Fullscreen</button><p id="fullHint" role="status" hidden></p></div></div></div><div class="side"><nav class="command-nav" aria-label="Command menu"><button type="button" class="command-tab" data-tab="command" aria-controls="page-command" aria-pressed="true">🎯<span>Command</span></button><button type="button" class="command-tab" data-tab="recruit" aria-controls="page-recruit" aria-pressed="false">🚒<span>Recruit</span></button><button type="button" class="command-tab" data-tab="build" aria-controls="page-build" aria-pressed="false">🏗<span>Build</span></button><button type="button" class="command-tab" data-tab="tactics" aria-controls="page-tactics" aria-pressed="false">🗺<span>Tactics</span></button><button type="button" class="command-tab" data-tab="cheats" aria-controls="page-cheats" aria-pressed="false">⚙<span>Cheats</span></button><button type="button" class="command-tab" data-tab="settings" aria-controls="page-settings" aria-pressed="false">☰<span>Settings</span></button></nav><div id="menuNotice" class="menu-notice" role="status"></div><div class="command-scroll"><section class="command-page" id="page-command" data-page="command" ><div class="panel"><h3>Orders</h3><div class="actions"><button data-order="move">➤ Move</button><button data-order="attack" class="selected">💦 Suppress</button><button data-order="break">⛏ Cut Line</button><button data-order="refill">🚰 Refill</button><button data-order="defend" class="wide">🛡 Defend Location</button></div><div id="orderDescription" class="tips" style="margin-top:10px">Move: select a destination for your crew or engine.</div></div><details class="panel response-units" open>
   <summary>Response Units</summary>
   <div id="units"></div>
-  <div id="xpStatus" class="tips"></div>
+  <div id="xpStatus" class="tips"></div><div id="chiefControls" hidden><h4 class="menu-subhead">Battalion command</h4><div class="actions"><button id="chiefToggle">Auto command: ON</button><button id="chiefAssign">Assign selected units</button><button id="chiefSelect">Select assigned units</button><button id="chiefRelease">Release assigned units</button><button id="chiefFocus" class="wide">Set incident priority on map</button><button id="chiefClearFocus" class="wide">Clear incident priority</button></div><div id="chiefDetails" class="tips"></div></div>
 </details><div class="panel"><h3>Incident overview</h3><div id="incidentStats" class="tips" aria-live="off"></div><div class="bar"><i id="containmentBar" style="width:0%"></i></div><div class="tips">Containment is the protected share of active fire tiles, not a real-world perimeter measurement.</div></div><div class="panel"><h3>Dispatch</h3><div class="log" id="log">Incident reported. Watch the wind arrow for the direction of spread.</div><div style="color:#adbfca;font-size:11px;margin-top:9px">WIND: <b id="wind">↗ NORTHEAST</b></div><div class="bar"><i id="riskbar" style="width:100%"></i></div><small id="status" style="color:#b3c2c7">Community survival: 12 structures standing</small></div></section><section class="command-page" id="page-recruit" data-page="recruit" hidden><div class="panel"><h3>Recruit resources</h3><p id="recruitStatus" class="tips"></p><label class="search-label">Find a resource<input id="resourceSearch" type="search" placeholder="Engine, crew, tanker…" autocomplete="off"></label><p id="resourceEmpty" class="tips" hidden>No matching resources.</p><details class="resource-category" open><summary>Engines & ground crews</summary><div class="actions"><button id="type1">🚒 Type 1 Engine</button><button id="type3">🚒 Type 3 Engine</button><button id="crew">👷 Crew · $160</button><button id="hotshot">👷 Hotshot Crew</button><button id="convictbus" class="wide">🚌 Convic's Crew Bus</button><button id="cancelHotshot" class="wide" hidden>Cancel hotshot landing zone</button></div></details><details class="resource-category" open><summary>Heavy equipment</summary><div class="actions"><button id="dozer">▰ Dozer · $320</button><button id="lowboy">🚚 Lowboy Trailer</button></div></details><details class="resource-category" open><summary>Aircraft</summary><div class="actions"><button id="helicopter">🚁 Helicopter · $520</button><button id="heavy">🚁 Heavy Lift</button><button id="tanker" class="wide">✈ Recruit Air Tanker · $760</button><button id="vlat">✈ Very Large Air Tanker</button><button id="scooper">✈ Super Scooper</button><button id="airattack" class="wide">✈ Air Attack</button><button id="airdrop" class="wide">✈ One-time Water Drop · $200</button></div></details><details class="resource-category" open><summary>Command & support</summary><div class="actions"><button id="chief">🚙 Battalion Chief</button><button id="tender">🚛 Water Tender</button><button id="fueltruck">🚛 Fuel Truck</button><button id="patrol">🚙 Fire Patrol</button><button id="mechanic">🛻 Mobile Mechanic</button><button id="medical">🚑 Medical Unit</button></div></details><details class="resource-category"><summary>Base capacity</summary><div id="unitRoster" class="tips"></div></details></div></section><section class="command-page" id="page-build" data-page="build" hidden><div class="panel"><h3>🏗 Base Construction</h3><div class="tips" style="margin-bottom:10px">Choose a building, then tap open land or a cut fireline on the map. Buildings generate revenue or improve your response.</div><div class="buildgrid" id="buildButtons"><button data-build="station">🏠 Fire Station<br><small id="stationCost">$300 · Recruitment &amp; repairs</small></button><button data-build="hq">🏢 Command HQ<br><small id="hqCost">$2,500 · +$5/sec base</small></button><button data-build="water">💧 Water Depot<br><small>$240 · refills nearby</small></button><button data-build="icp">📡 Incident Command Post<br><small>$850</small></button><button data-build="camp">⛺ Base Camp<br><small>$450</small></button><button data-build="helibase">🚁 Helibase<br><small>$950</small></button><button data-build="kitchen">🍲 Mobile Kitchen<br><small>$350</small></button><button data-build="medtent">✚ Medical Tent<br><small>$400</small></button><button data-build="fueldepot">⛽ Fuel Depot<br><small>$450</small></button><button data-build="cache">🧰 Equipment Cache<br><small>$400</small></button><button data-build="conservation">🏕 Conservation Camp<br><small>$750</small></button><button data-build="airport">✈ Airport<br><small>$1,500 · 7 × 3 tiles · aircraft base</small></button></div><div class="tips" id="buildStatus" style="margin-top:9px">Build a base to grow your operation.</div><button id="cancelBuild" style="width:100%;margin-top:8px" disabled>Cancel placement</button></div></section><section class="command-page" id="page-tactics" data-page="tactics" hidden><details class="panel" open><summary>Incident management</summary><canvas id="miniMap" width="240" height="156" aria-label="Incident minimap" style="width:100%;height:auto;cursor:crosshair;border:1px solid #49616b;border-radius:7px;margin-top:8px"></canvas><details open><summary>Tactical operations</summary><div class="actions"><button id="drawLine">Draw fireline</button><button id="burnoutLine">Controlled burn</button><button id="roadClosure">Road closure</button><button id="cancelTactics">Cancel mode</button></div><div class="tips" id="tacticsStatus"></div><label>Division <select id="divisionChoice"><option>Alpha</option><option>Bravo</option><option>Charlie</option></select></label><div class="actions"><button id="assignDivision">Assign selected</button><button id="selectDivision">Select division</button><button id="dispatchDivision" class="wide">Set division objective</button></div><div class="tips" id="divisionStatus"></div><label><input type="checkbox" id="fuelToggle"> Enable vehicle fuel logistics</label><button id="loadDozer" class="wide">Assign lowboy transport</button><button id="evacAll" class="wide">Order threatened evacuations</button><div class="tips" id="weatherOutlook"></div></details><p class="tips" id="incidentObjectives"></p><div class="actions"><label class="tips wide">Mutual aid package<select id="aidPackage" style="width:100%"><option value="engines">Engine strike team · $1,000</option><option value="crews">Handcrew strike team · $750</option><option value="dozers">Dozer team · $600</option><option value="tenders">Water tender team · $700</option><option value="mixed">Mixed task force · $1,500</option><option value="air">Aircraft assistance · $2,000</option></select></label><button id="mutualAid" class="wide">Request mutual aid</button><div id="aidStatus" class="tips wide" role="status"></div></div><div class="xp-control"><label>Control group<select id="groupNumber"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><button id="storeGroup">Save group</button><button id="recallGroup">Select group</button></div><details><summary>Dispatch history</summary><div id="dispatchHistory" class="tips" style="max-height:180px;overflow:auto"></div></details></details></section><section class="command-page" id="page-cheats" data-page="cheats" hidden><div class="panel"><h3>Cheats</h3>
 <button id="toggleCheats" type="button" aria-expanded="false" aria-controls="cheatGate cheatMenu">Open Cheat Menu</button>
 <form id="cheatGate" hidden>
@@ -296,7 +296,7 @@ function spawnIncident(incident=wave+1, awardBonus=true){
   for(const u of units){
     u.perimeter=null;
     if(u.type==='convictbus'){u.busPark=null;u.busStage='travel';u.busOrder=null;u.busReturning=false;u.escapeEvent=null;u.nextEscapeAt=null;u.mode='move';u.tx=u.x;u.ty=u.y;}
-    u.commandTask=null;u.manualUntil=0;u.chiefRetreatUntil=0;u.commandScanAt=0;u.chiefReport=null;
+    u.commandTask=null;u.chiefFocus=null;u.manualUntil=0;u.chiefRetreatUntil=0;u.commandScanAt=0;u.chiefReport=null;
     u.route=null;
     u.waterStream=null;
     u.tankerRun=null;u.tankerOrbit=null;
@@ -504,7 +504,7 @@ if(u.type==='convictbus'&&u.name.startsWith('Convict Crew Bus'))u.name=u.name.re
 const status=u.aidReleased?'Returned to department':u.health<=0?'Destroyed':crewTorchState(u)?(crewTorchState(u).working?'Controlled burn · drip torch active':'En route · carrying drip torch'):u.type==='convictbus'?(u.busStatus||'Ready · 5 aboard'):u.mode==='aidReturn'?'Returning to home department':u.aidReloadAt?'Reloading at regional airbase':u.type==='tender'&&u.mode!=='retreat'?(u.tenderStatus||'Ready for dispatch'):isFieldSupport(u)&&u.mode!=='retreat'?(u.supportStatus||'Ready for dispatch'):u.type==='chief'&&u.mode!=='retreat'?(u.chiefStatus||'Ready for dispatch'):u.type==='tanker'&&u.airportStage&&u.airportStage!=='flight'?({holding:'Holding · waiting for runway',approach:'Cleared to land',landing:'Landing',parked:u.water<u.capacity?'Refilling in parking bay':'Parked at airport',ready:u.runwayQueuedAt!=null?'Waiting for takeoff clearance':'Parked at airport',taxiOut:'Taxiing to runway',taxiPark:'Taxiing to refill bay',takeoff:'Taking off'}[u.airportStage]):u.type==='tanker'&&u.tankerRun?(u.tankerRun.dropping?'Dropping retardant · ':'En route · ')+u.tankerRun.role:u.type==='tanker'&&u.mode==='auto'?'Searching for assignment':({auto:'Auto response',perimeter:u.detourUntil>elapsed?'Cutting around fire':u.perimeter?.pass===2?'Widening firebreak · pass 2':'Cutting perimeter · pass 1',home:'Returning to base',standby:'At base',defend:'Defending',attack:'Suppressing',break:'Cutting line',refill:'Refilling',retreat:'Emergency retreat'}[u.mode]||'Available');
 const value=u.type==='tanker'?'Retardant '+Math.round(100*u.water/u.capacity)+'%':u.capacity?'💧'+Math.round(100*u.water/u.capacity)+'%':'';
 const task=chiefAssignment(u);
-const html=`<span class="symbol">${unitSpec(u).icon}</span><span class="grow"><b>${u.name}</b><small>${task&&u.mode==='auto'?task.kind:status} · HP ${Math.round(u.health)}% · ${u.xp} XP · ${training[rank(u)].label}</small></span><span class="water">${value}</span>`;
+const html=`<span class="symbol">${unitSpec(u).icon}</span><span class="grow"><b>${u.name}</b><small>${task?task.kind+' · '+(units[task.chief]?.name||'Command'):status} · HP ${Math.round(u.health)}% · ${u.xp} XP · ${training[rank(u)].label}</small></span><span class="water">${value}</span>`;
 if(b.innerHTML!==html)b.innerHTML=html;
 }
 while($('units').children.length>units.length)$('units').lastElementChild.remove();
@@ -527,7 +527,8 @@ for(const [id,type] of Object.entries(recruitButtons)){
   button.disabled=!started||ended||!available||funds<cost||(['hotshot','helitack'].includes(type)&&!!hotshotPending);
 }
 $('cancelHotshot').hidden=!hotshotPending;refreshAirDropButton();document.querySelectorAll('[data-build]').forEach(b=>{b.disabled=ended||!started||funds<buildingCost(b.dataset.build)});$('cancelBuild').disabled=!buildingMode;$('buildStatus').textContent=buildingMode?'Tap clear ground to build '+BUILDINGS[buildingMode].name+' · $'+buildingCost(buildingMode).toLocaleString('en-US'):'Buildings: '+buildings.length+' · Fires extinguished: $'+Math.floor(suppressionEarned)+' earned';$('status').textContent='Community survival: '+alive+' structures standing';$('riskbar').style.width=(alive/12*100)+'%'}function refreshManagement(stats){
-  $('tacticsStatus').textContent=tacticalMode?({line:'Drag a line on the map.',burn:'Drag beside an existing barrier for simulated burnout.',closure:'Click road tiles to close or reopen.',division:'Click a division objective.',haul:'Click a safe dozer unloading point.'}[tacticalMode]||''):'Select resources, then choose a tactical operation.';
+  const chief=selectedChief();$('chiefControls').hidden=!chief;if(chief){const id=units.indexOf(chief),assigned=units.filter(v=>v.commandOwner===id&&v.health>0).length,report=chief.chiefReport;$('chiefToggle').textContent='Auto command: '+(chief.commandEnabled===false?'OFF':'ON');$('chiefToggle').classList.toggle('selected',chief.commandEnabled!==false);$('chiefDetails').textContent=chief.name+' · '+assigned+' assigned · '+(report?.assignments||0)+' active tasks · '+(chief.chiefFocus?'Priority sector set':'Automatic incident priorities');$('chiefClearFocus').disabled=!chief.chiefFocus;}
+  $('tacticsStatus').textContent=tacticalMode?({line:'Drag a line on the map.',burn:'Drag beside an existing barrier for simulated burnout.',closure:'Click road tiles to close or reopen.',division:'Click a division objective.',haul:'Click a safe dozer unloading point.',chiefFocus:'Click a priority incident sector.'}[tacticalMode]||''):'Select resources, then choose a tactical operation.';
   $('divisionStatus').textContent=['Alpha','Bravo','Charlie'].map(d=>d+': '+units.filter(u=>u.health>0&&u.division===d).length).join(' · ');
   $('weatherOutlook').textContent='Wind '+windLabel()+' · '+(windLock||gameMode==='sandbox'?'Steady wind setting':'Next shift in ~'+Math.max(0,Math.ceil(nextWindShift-elapsed))+'s')+' · '+evacVehicles.length+' evacuation vehicles';
   for(const id of ['drawLine','burnoutLine','roadClosure','assignDivision','selectDivision','dispatchDivision','evacAll'])$(id).disabled=!started||ended;
@@ -1024,11 +1025,13 @@ function chiefCommandStats(u){
   return {radius:[160,190,245,370][level]+(u.model==='mobilecommand'&&level<3?110:0),bonus:[.12,.15,.20,.30][level]+(u.model==='mobilecommand'&&level<3?.05:0)};
 }
 function chiefActive(u){
-  return u.type==='chief'&&u.health>0&&!['home','retreat','standby','aidReturn'].includes(u.mode);
+  return u.type==='chief'&&u.health>0&&u.commandEnabled!==false&&!['home','retreat','standby','aidReturn'].includes(u.mode);
 }
+function chiefScope(c,v){return v.health>0&&!v.aidReleased&&v.type!=='chief'&&(v.commandOwner==null||v.commandOwner===units.indexOf(c)||!chiefActive(units[v.commandOwner]||{}))&&(v.commandOwner===units.indexOf(c)||dist(c.x,c.y,v.x,v.y)<=chiefCommandStats(c).radius);}
+function selectedChief(){return [...selectedGroup].map(i=>units[i]).find(u=>u?.type==='chief'&&u.health>0)||null;}
 function chiefAssignment(v){
   const a=v.commandTask,c=units[a?.chief];
-  return a&&a.wave===wave&&a.until>elapsed&&c&&chiefActive(c)&&dist(c.x,c.y,v.x,v.y)<=chiefCommandStats(c).radius&&!(v.manualUntil>elapsed)?a:null;
+  return a&&a.wave===wave&&a.until>elapsed&&c&&chiefActive(c)&&chiefScope(c,v)&&!(v.manualUntil>elapsed)?a:null;
 }
 function chiefForecast(t){
   let growth=0;
@@ -1049,42 +1052,49 @@ function chiefRisk(v){
   return risk;
 }
 function coordinateChief(u){
-  if(elapsed<(u.commandScanAt||0))return;
+  if(!chiefActive(u)||elapsed<(u.commandScanAt||0))return;
   u.commandScanAt=elapsed+2;
-  const {radius}=chiefCommandStats(u),index=units.indexOf(u);
-  const nearby=units.filter(v=>v.health>0&&['engine','crew','dozer','tender','convictbus'].includes(v.type)&&dist(u.x,u.y,v.x,v.y)<=radius);
-  const fires=tiles.filter(t=>t.fire>.02&&dist(u.x,u.y,t.x*C+C/2,t.y*C+C/2)<=radius+220)
+  const {radius}=chiefCommandStats(u),index=units.indexOf(u),focus=u.chiefFocus;
+  const nearby=units.filter(v=>chiefScope(u,v)&&['engine','crew','dozer','tender','convictbus','helicopter','heavy','scooper','tanker','airattack','investigator','utility','medical','fueltruck'].includes(v.type));
+  const fires=tiles.filter(t=>t.fire>.02&&(focus?dist(focus.x,focus.y,t.x*C+C/2,t.y*C+C/2)<=550:dist(u.x,u.y,t.x*C+C/2,t.y*C+C/2)<=radius+300||nearby.some(v=>v.commandOwner===index&&dist(v.x,v.y,t.x*C+C/2,t.y*C+C/2)<420)))
     .map(t=>({t,risk:structureRisk.get(t)||0,growth:chiefForecast(t)}));
-  const threatened=homes.filter(h=>!h.burnt&&fires.some(({t})=>Math.hypot(h.x-t.x,h.y-t.y)<=5+Math.max(0,windAlignment(h.x-t.x||.001,h.y-t.y))*Math.min(4,windMph/15)));
-  const endangered=nearby.filter(v=>chiefRisk(v)>1.4||v.health<40);
-  const low=nearby.filter(v=>['engine','crew'].includes(v.type)&&v.water<v.capacity*.35&&v.mode!=='retreat');
-  const assigned=new Set();
+  const threatened=homes.filter(h=>!h.burnt&&fires.some(({t})=>Math.hypot(h.x-t.x,h.y-t.y)<=5));
+  const endangered=nearby.filter(v=>!isAir(v)&&(chiefRisk(v)>2.2||v.health<40));
+  const low=nearby.filter(v=>['engine','crew'].includes(v.type)&&v.capacity>0&&v.water<v.capacity*.35&&v.mode!=='retreat');
+  const assigned=new Set(),reserved=new Set(),airTargets=new Set();
   let assignments=0;
-  const give=(v,task)=>{v.commandTask={...task,chief:index,wave,until:elapsed+5};assignments++;};
-  const eligible=v=>!(v.manualUntil>elapsed)&&(!chiefAssignment(v)||v.commandTask.chief===index);
-  for(const v of endangered){
-    if(v.mode==='retreat'||chiefRisk(v)<1.0)continue;
-    v.chiefRetreatUntil=elapsed+3;
-  }
+  const eligible=v=>!(v.manualUntil>elapsed)&&!v.customLine&&!v.resting&&!v.repairing&&!v.breakdown&&!v.fuelReturning&&v.carriedBy==null&&!['retreat','refill','aidReturn','defend','break'].includes(v.mode)&&(!chiefAssignment(v)||v.commandTask.chief===index);
+  const give=(v,task)=>{v.commandTask={...task,chief:index,wave,until:elapsed+6};assignments++;};
+  const bestFire=(v,pool,used,score)=>{const ranked=pool.filter(f=>!used.has(f.t)).sort((a,b)=>score(b)-score(a));return ranked[0]||null;};
+  const priority=f=>f.risk+f.growth*25+f.t.fire*35+(focus?Math.max(0,250-dist(focus.x,focus.y,f.t.x*C+C/2,f.t.y*C+C/2)):0);
+  for(const v of endangered)if(v.mode!=='retreat'&&chiefRisk(v)>2.2)v.chiefRetreatUntil=elapsed+3;
   for(const v of nearby){
-    if(!eligible(v)||endangered.includes(v)||!['engine','crew'].includes(v.type)||v.mode!=='auto'||v.water<=0)continue;
-    const candidates=fires.filter(({t})=>!assigned.has(t)&&dist(v.x,v.y,t.x*C+C/2,t.y*C+C/2)<420);
-    const score=({t,risk,growth})=>risk*(v.type==='engine'?2:.7)+growth*22+t.fire*35+(v.type==='crew'&&t.contained?180:0)-dist(v.x,v.y,t.x*C+C/2,t.y*C+C/2)*.65;
-    candidates.sort((a,b)=>score(b)-score(a));
-    const best=candidates[0];if(!best)continue;
-    assigned.add(best.t);give(v,{kind:best.risk>80?'Protect homes':best.t.contained?'Mop up':'Attack priority fire',x:best.t.x,y:best.t.y});
+    if(!eligible(v)||endangered.includes(v))continue;
+    if(['engine','crew'].includes(v.type)&&v.water>0){
+      const pool=fires.filter(f=>dist(v.x,v.y,f.t.x*C+C/2,f.t.y*C+C/2)<650);
+      const best=bestFire(v,pool,assigned,f=>priority(f)+(v.type==='engine'?f.risk:v.type==='crew'&&f.t.contained?180:0)-dist(v.x,v.y,f.t.x*C+C/2,f.t.y*C+C/2)*.55)||bestFire(v,pool,new Set(),priority);
+      if(best){assigned.add(best.t);give(v,{kind:best.risk>80?'Protect structures':best.t.contained?'Mop up':'Attack priority fire',x:best.t.x,y:best.t.y});if(['move','home','standby'].includes(v.mode)){v.mode='auto';v.recalled=false;}}
+    }else if(['dozer','convictbus'].includes(v.type)&&!v.perimeter&&!v.busOrder){
+      const best=bestFire(v,fires.filter(f=>!f.t.contained),new Set(),f=>priority(f)-dist(v.x,v.y,f.t.x*C+C/2,f.t.y*C+C/2)*.3);
+      if(best){give(v,{kind:'Priority containment',x:best.t.x,y:best.t.y});if(['home','standby'].includes(v.mode)){v.mode='move';v.tx=v.x;v.ty=v.y;}}
+    }else if(isWaterAir(v)||v.type==='tanker'||v.type==='airattack'){
+      if(v.type!=='airattack'&&v.water<=0)continue;
+      const best=bestFire(v,fires,airTargets,f=>priority(f)+(f.t.spotFire?130:0)-dist(v.x,v.y,f.t.x*C+C/2,f.t.y*C+C/2)*.18);
+      if(best){airTargets.add(best.t);give(v,{kind:v.type==='tanker'?'Retardant support':v.type==='airattack'?'Air supervision':'Priority aerial suppression',x:best.t.x,y:best.t.y});if(isWaterAir(v)&&['move','home','standby'].includes(v.mode)){v.mode='auto';v.recalled=false;}}
+    }else if(v.type==='tender'&&v.water>0){
+      const target=low.filter(w=>!reserved.has(w)).sort((a,b)=>a.water/a.capacity-b.water/b.capacity||dist(v.x,v.y,a.x,a.y)-dist(v.x,v.y,b.x,b.y))[0];
+      if(target){reserved.add(target);give(v,{kind:'Supply low-water unit',unit:units.indexOf(target)});v.mode='auto';}
+    }else if(['utility','medical','fueltruck'].includes(v.type)){
+      const candidates=nearby.filter(w=>w!==v&&!reserved.has(w)&&!isAir(w)&&(v.type==='medical'?w.type==='crew'&&(w.health<95||(w.fatigue||0)>30):v.type==='utility'?w.type!=='crew'&&(w.health<95||w.breakdown):w.type!=='crew'&&(w.fuel??100)<70));
+      const target=candidates.sort((a,b)=>v.type==='fueltruck'?(a.fuel??100)-(b.fuel??100):a.health-b.health)[0];
+      if(target){reserved.add(target);give(v,{kind:v.type==='medical'?'Treat personnel':v.type==='utility'?'Repair apparatus':'Deliver fuel',unit:units.indexOf(target)});v.mode='auto';}
+    }else if(v.type==='investigator'){
+      const t=tiles.filter(t=>t.smolder>0&&groundPassable(t)).sort((a,b)=>dist(v.x,v.y,a.x*C+C/2,a.y*C+C/2)-dist(v.x,v.y,b.x*C+C/2,b.y*C+C/2))[0];
+      if(t){give(v,{kind:'Inspect hotspot',x:t.x,y:t.y});v.mode='auto';}
+    }
   }
-  const reserved=new Set();
-  for(const v of nearby.filter(v=>v.type==='tender'&&eligible(v)&&v.mode==='auto'&&v.water>0)){
-    const target=low.filter(w=>!reserved.has(w)).sort((a,b)=>a.water/a.capacity-b.water/b.capacity||dist(v.x,v.y,a.x,a.y)-dist(v.x,v.y,b.x,b.y))[0];
-    if(target){reserved.add(target);give(v,{kind:'Supply low-water unit',unit:units.indexOf(target)});}
-  }
-  // Direct idle dozers to priority incidents; their existing planner handles line construction.
-  for(const v of nearby.filter(v=>['dozer','convictbus'].includes(v.type)&&eligible(v)&&v.mode==='move'&&dist(v.x,v.y,v.tx,v.ty)<=8)){
-    const best=fires.filter(f=>!f.t.contained).sort((a,b)=>b.risk+b.growth*25-a.risk-a.growth*25)[0];
-    if(best)give(v,{kind:'Priority containment',x:best.t.x,y:best.t.y});
-  }
-  u.chiefReport={resources:nearby.length,threatened:threatened.length,endangered:endangered.length,low:low.length,assignments,priority:fires.length?Math.round(Math.max(...fires.map(f=>f.risk+f.growth*25))):0};
+  for(const h of threatened)if(!h.evacuated&&!h.evacDispatched&&dist(u.x,u.y,h.x*C+C/2,h.y*C+C/2)<=radius)h.evacOrdered=true;
+  u.chiefReport={resources:nearby.length,threatened:threatened.length,endangered:endangered.length,low:low.length,assignments,priority:fires.length?Math.round(Math.max(...fires.map(priority))):0};
   if(assignments>0&&elapsed>=(u.commandXPAt||0)){u.commandXPAt=elapsed+5;setXP(u,u.xp+1);}
 }
 function updateChief(u,dt,perks,hasFire){
@@ -1156,7 +1166,7 @@ function updateFieldSupport(u,dt,perks,hasFire){
     if(elapsed>=(u.supportPlanAt||0)){
       u.supportPlanAt=elapsed+2;
       const candidates=tiles.filter(t=>t.smolder>0&&groundPassable(t)).sort((a,b)=>dist(u.x,u.y,a.x*C+C/2,a.y*C+C/2)-dist(u.x,u.y,b.x*C+C/2,b.y*C+C/2));
-      const t=candidates[0];if(t&&u.mode!=='defend'){u.tx=t.x*C+C/2;u.ty=t.y*C+C/2;}
+      const task=chiefAssignment(u),directed=task&&at(task.x,task.y),t=directed?.smolder>0&&groundPassable(directed)?directed:candidates[0];if(t&&u.mode!=='defend'){u.tx=t.x*C+C/2;u.ty=t.y*C+C/2;}
     }
     moveUnit(u,perks.speed*dt);
     for(const t of tiles)if(t.smolder>0&&dist(u.x,u.y,t.x*C+C/2,t.y*C+C/2)<100){t.revealed=true;if(t.smolder>0&&dist(u.x,u.y,t.x*C+C/2,t.y*C+C/2)<25){t.smolder=0;t.wet=Math.max(t.wet,6);setXP(u,u.xp+2);}}
@@ -1164,7 +1174,7 @@ function updateFieldSupport(u,dt,perks,hasFire){
   }
   const eligible=v=>v!==u&&v.health>0&&!isAir(v)&&(u.type==='medical'?v.type==='crew':v.type!=='crew')&&(v.health<100||(u.type==='medical'&&(v.fatigue||0)>10)||v.breakdown);
   const peers=units.filter(eligible).sort((a,b)=>a.health-b.health||dist(u.x,u.y,a.x,a.y)-dist(u.x,u.y,b.x,b.y));
-  const target=peers[0];
+  const task=chiefAssignment(u),directed=task&&units[task.unit],target=peers.includes(directed)?directed:peers[0];
   if(target&&u.mode!=='defend'&&dist(u.x,u.y,target.x,target.y)>35){u.tx=target.x;u.ty=target.y;moveUnit(u,perks.speed*dt);}
   for(const v of peers)if(dist(u.x,u.y,v.x,v.y)<55){v.health=Math.min(100,v.health+dt*(u.type==='medical'?10:u.model==='mechanic'?13:7));if(u.type==='medical')v.fatigue=Math.max(0,(v.fatigue||0)-dt*8);else if(v.health>55)v.breakdown=false;}
   u.supportStatus=target?(u.type==='medical'?'Treating crews':'Field repairs'):'Standing by';return true;
@@ -1177,7 +1187,7 @@ function updateSupportUnit(u,dt,perks,hasFire){
   if(['move','defend'].includes(u.mode)&&dist(u.x,u.y,u.tx,u.ty)>8){moveUnit(u,perks.speed*dt);return true;}
   if(!hasFire){const home=baseAssignment(u);Object.assign(u,home);moveUnit(u,perks.speed*dt);return true;}
   if(u.type==='airattack'){
-    const fire=nearestFire(u,Infinity,undefined,true);
+    const task=chiefAssignment(u),directed=task&&at(task.x,task.y),fire=directed?.fire>.02?directed:nearestFire(u,Infinity,undefined,true);
     if(fire){const x=fire.x*C+C/2,y=fire.y*C+C/2,a=Math.atan2(u.y-y,u.x-x)+.4;u.tx=Math.max(1,Math.min(W-1,x+Math.cos(a)*150));u.ty=Math.max(1,Math.min(H-1,y+Math.sin(a)*150));moveUnit(u,perks.speed*dt);}
     return true;
   }
@@ -1462,7 +1472,7 @@ function updateNewSupport(u,dt,perks,hasFire){
     const base=buildings.filter(b=>['fueldepot','station','hq'].includes(b.type)).sort((a,b)=>dist(u.x,u.y,a.x,a.y)-dist(u.x,u.y,b.x,b.y))[0];
     if(base&&dist(u.x,u.y,base.x,base.y)<55)u.fuelSupply=Math.min(500,u.fuelSupply+dt*30);
     const needs=units.filter(v=>v!==u&&v.health>0&&v.type!=='crew'&&(v.fuel??100)<75).sort((a,b)=>a.fuel-b.fuel);
-    const v=needs[0];if(u.fuelSupply<20&&base){u.tx=base.x;u.ty=base.y;}else if(v&&u.mode!=='defend'){u.tx=v.x;u.ty=v.y;}
+    const task=chiefAssignment(u),directed=task&&units[task.unit],v=needs.includes(directed)?directed:needs[0];if(u.fuelSupply<20&&base){u.tx=base.x;u.ty=base.y;}else if(v&&u.mode!=='defend'){u.tx=v.x;u.ty=v.y;}
     moveUnit(u,perks.speed*dt);for(const n of needs)if(dist(u.x,u.y,n.x,n.y)<60){const amount=Math.min(u.fuelSupply,100-n.fuel,dt*12);n.fuel+=amount;u.fuelSupply-=amount;}
     u.supportStatus='Fuel supply '+Math.floor(u.fuelSupply);return true;
   }
@@ -1552,7 +1562,7 @@ function updateUnit(u,dt,hasFire=tiles.some(t=>t.fire>.02)){
       // Keep an assigned fire until it is extinguished, out of reach, or claimed by a tanker.
       const prior=u.heliTarget;
       const taken=prior&&units.some(v=>v!==u&&v.health>0&&(v.type==='tanker'&&v.tankerRun?.footprint?.includes(prior)||isWaterAir(v)&&v.mode==='auto'&&v.water>0&&v.heliTarget===prior));
-      const fire=prior?.fire>.02&&!taken&&dist(u.x,u.y,prior.x*C+C/2,prior.y*C+C/2)<420?prior:chooseHelicopterTarget(u,420);
+      const task=chiefAssignment(u),directed=task&&at(task.x,task.y);const fire=directed?.fire>.02?directed:prior?.fire>.02&&!taken&&dist(u.x,u.y,prior.x*C+C/2,prior.y*C+C/2)<420?prior:chooseHelicopterTarget(u,420);
       u.heliTarget=fire;
       if(!helicopterAttackCourse(u,fire,dt)){u.tx=u.x;u.ty=u.y;}
     }else{
@@ -1627,7 +1637,7 @@ function updateUnit(u,dt,hasFire=tiles.some(t=>t.fire>.02)){
     u.water=Math.min(u.capacity,u.water+dt*12);
   }
   if(u.type!=='tanker'&&u.mode!=='break'&&u.mode!=='refill'&&!(u.homeBase&&u.mode==='home')&&u.water>0&&u.cooldown<=0){
-    const fire=isWaterAir(u)&&u.mode==='auto'?(u.heliTarget?.fire>.02&&dist(u.x,u.y,u.heliTarget.x*C+12,u.heliTarget.y*C+12)<=range?u.heliTarget:null):nearestFire(u,range,undefined,u.mode==='auto'||u.mode==='defend');
+    const task=chiefAssignment(u),directed=task&&at(task.x,task.y);const fire=isWaterAir(u)&&u.mode==='auto'?(u.heliTarget?.fire>.02&&dist(u.x,u.y,u.heliTarget.x*C+12,u.heliTarget.y*C+12)<=range?u.heliTarget:null):u.mode==='auto'&&directed?.fire>.02&&dist(u.x,u.y,directed.x*C+12,directed.y*C+12)<=range?directed:nearestFire(u,range,undefined,u.mode==='auto'||u.mode==='defend');
     if(fire){
       const x=fire.x*C+12,y=fire.y*C+12;
       u.cooldown=unitSpec(u).delay;
@@ -1760,7 +1770,7 @@ function chooseTankerMission(u){
   }
   const max=Math.min(4,Math.floor((unlimitedWater?u.capacity:u.water)*4/u.capacity+1e-6));
   if(!max)return null;
-  const manual=u.mode==='attack',ox=manual?u.tx:u.x,oy=manual?u.ty:u.y;
+  const manual=u.mode==='attack',command=chiefAssignment(u),directed=command&&at(command.x,command.y),ox=manual?u.tx:u.x,oy=manual?u.ty:u.y;
   const targets=new Map(),fires=tiles.filter(t=>t.fire>.02);
   const heliTargets=new Set(units.filter(v=>isWaterAir(v)&&v.health>0&&v.mode==='auto'&&v.water>0&&v.heliTarget?.fire>.02).map(v=>v.heliTarget));
   const add=(t,score,role)=>{
@@ -1795,6 +1805,7 @@ function chooseTankerMission(u){
     const t=positionTile(v.x,v.y);
     if(t&&fires.some(f=>Math.hypot(f.x-t.x,f.y-t.y)<=3))add(t,145,'Supporting ground crews');
   }
+  if(!manual&&directed?.fire>.02)add(directed,650,'Chief-directed retardant support');
   if(manual)add(positionTile(ox,oy),10000,'Manual attack');
   const top=[...targets.values()].sort((a,b)=>b.score-a.score).slice(0,40);
   let best=null,bestScore=-Infinity;
@@ -2115,6 +2126,7 @@ function drawTacticalLayer(){
   for(const v of evacVehicles){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);ctx.fillStyle='#d9e3ef';ctx.fillRect(-9,-4,18,8);ctx.fillStyle='#526773';ctx.fillRect(2,-3,4,6);ctx.fillRect(-6,-3,3,6);ctx.restore();}
   for(const w of fireWhirls){for(let i=0;i<8;i++){const a=elapsed*9+i*.8,r=4+i*1.8;ctx.fillStyle=i%2?'#ffbb48':'#e95e25';ctx.beginPath();ctx.arc(w.x+Math.cos(a)*r,w.y-i*5+Math.sin(a)*r*.35,4+i*.4,0,TWO);ctx.fill();}}
   const path=lineDrag?.points;if(path?.length){ctx.strokeStyle='#f6e4a1';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(const p of path)ctx.lineTo(p.x,p.y);ctx.stroke();ctx.setLineDash([]);}
+  for(const c of units)if(c.type==='chief'&&c.health>0&&c.chiefFocus){const p=c.chiefFocus;ctx.strokeStyle='#e8c676';ctx.setLineDash([5,5]);ctx.strokeRect(p.x-18,p.y-18,36,36);ctx.setLineDash([]);ctx.fillStyle='#f9e0a6';ctx.font='bold 11px system-ui';ctx.fillText('BC PRIORITY',p.x+20,p.y-12);}
   for(const [d,p] of Object.entries(divisionTargets)){ctx.fillStyle='#d4e6ff';ctx.font='bold 12px system-ui';ctx.fillText(d,p.x+8,p.y-8);ctx.strokeStyle='#d4e6ff';ctx.strokeRect(p.x-6,p.y-6,12,12);}
   ctx.restore();
 }
@@ -2647,6 +2659,7 @@ canvas.addEventListener('pointerdown',event=>{
   if(p.x<0||p.x>=W||p.y<0||p.y>=H)return;
   if(event.button===2){doOrder(p.x,p.y,'break',false);return}
   if(tacticalMode==='line'||tacticalMode==='burn'){lineDrag={id:event.pointerId,points:[p]};canvas.setPointerCapture?.(event.pointerId);return;}
+  if(tacticalMode==='chiefFocus'){const chief=selectedChief();if(chief){chief.chiefFocus={x:p.x,y:p.y};chief.commandScanAt=0;chief.chiefPlanAt=0;msg(chief.name+' priority sector set.');}setTactics(null);return;}
   if(tacticalMode==='haul'){const truck=[...selectedGroup].map(i=>units[i]).find(u=>u?.type==='lowboy'&&u.lowboyTarget!=null);if(truck&&dozerLineSafe(positionTile(p.x,p.y))){truck.lowboyDest={x:p.x,y:p.y};setTactics(null);msg('Lowboy transport assigned.');}return;}
   if(tacticalMode==='closure'){const t=positionTile(p.x,p.y);if(t?.road){t.closed=!t.closed;msg(t.closed?'Road closed to civilians.':'Road reopened.');}return;}
   if(tacticalMode==='division'){const d=$('divisionChoice').value;divisionTargets[d]={x:p.x,y:p.y};selectUnits(units.map((u,i)=>u.division===d&&u.health>0?i:-1).filter(i=>i>=0));doOrder(p.x,p.y,'defend',false);setTactics(null);return;}
@@ -2687,6 +2700,12 @@ canvas.addEventListener('pointerup',event=>{
 });
 canvas.addEventListener('pointercancel',()=>{lineDrag=null;dragSelection=null;panDrag=null;touches.clear();pinch=null;});
 $('loadDozer').onclick=()=>{const group=[...selectedGroup].map(i=>units[i]).filter(Boolean),truck=group.find(u=>u.type==='lowboy'&&u.lowboyCargo==null),dozer=group.find(u=>u.type==='dozer'&&u.carriedBy==null);if(!truck||!dozer){msg('Select one lowboy and one dozer together first.');return;}truck.lowboyTarget=units.indexOf(dozer);setTactics('haul');};
+$('chiefToggle').onclick=()=>{const c=selectedChief();if(!c)return;c.commandEnabled=c.commandEnabled===false;c.commandScanAt=0;msg(c.name+' automatic command '+(c.commandEnabled?'enabled':'disabled')+'.');refreshUI();};
+$('chiefAssign').onclick=()=>{const c=selectedChief();if(!c)return;let n=0;for(const i of selectedGroup){const v=units[i];if(v?.health>0&&v.type!=='chief'){v.commandOwner=units.indexOf(c);v.commandTask=null;v.manualUntil=0;if(v.mode==='defend')v.mode=v.capacity?'auto':'move';n++;}}c.commandScanAt=0;msg(n+' resources assigned to '+c.name+'.');refreshUI();};
+$('chiefSelect').onclick=()=>{const c=selectedChief();if(c)selectUnits([units.indexOf(c),...units.map((v,i)=>v.commandOwner===units.indexOf(c)&&v.health>0?i:-1).filter(i=>i>=0)]);};
+$('chiefRelease').onclick=()=>{const c=selectedChief();if(!c)return;const id=units.indexOf(c);for(const v of units){if(v.commandOwner===id)v.commandOwner=null;if(v.commandTask?.chief===id)v.commandTask=null;}c.commandScanAt=0;msg(c.name+' released assigned resources.');refreshUI();};
+$('chiefFocus').onclick=()=>{if(selectedChief()){setTactics('chiefFocus');msg('Click a priority sector on the map.');}};
+$('chiefClearFocus').onclick=()=>{const c=selectedChief();if(c){c.chiefFocus=null;c.commandScanAt=0;refreshUI();}};
 $('drawLine').onclick=()=>setTactics('line');
 $('burnoutLine').onclick=()=>setTactics('burn');
 $('roadClosure').onclick=()=>setTactics('closure');
