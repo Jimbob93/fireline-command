@@ -89,7 +89,7 @@ button:focus-visible{outline:2px solid #ffd27c;outline-offset:2px}
 #cheatMenu .xp-control label{min-width:66px}
 @media(orientation:portrait){.layout{grid-template-rows:minmax(0,3fr) minmax(0,2.5fr)}.command-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.command-tab{font-size:14px;min-height:40px}.command-tab span{font-size:10px}.menu-notice{max-height:31px}}
 @media(orientation:landscape) and (max-height:640px){.command-tab{padding:4px 1px;min-height:32px;font-size:12px}.command-tab span{font-size:10px}.menu-notice{max-height:30px}}
-</style></head><body><div class="shell"><div class="top"><div><div class="tag">WILDFIRE RESPONSE SIMULATOR</div><div class="brand">🔥 FIRELINE COMMAND <span style="font-size:9px;letter-spacing:0;color:#b4c3be">MENU UPDATE</span></div></div><div class="metrics"><div class="metric"><small>Structures saved</small><strong id="saved">0 / 12</strong></div><div class="metric"><small>Burning acres</small><strong id="burning">0</strong></div><div class="metric"><small>Base funds</small><strong id="funds">$700</strong></div><div class="metric"><small>Income / sec</small><strong id="income">+$1.2</strong></div><div class="metric"><small>Incident</small><strong id="wave">1</strong></div><div class="metric"><small>Time</small><strong id="clock">00:00</strong></div></div></div><div class="layout"><div><div class="mapwrap" id="mapwrap"><canvas id="map" width="2000" height="1300" aria-label="Firefighting strategy game map"></canvas><div class="overlay" id="overlay"><div class="overlay-inner"><div class="big">🚒🌲</div><h1 id="overlayTitle">HOLD THE FIRELINE</h1><p id="overlayText">Protect at least 8 of 12 homes as wildfire incidents get harder.</p><button class="primary" id="start" style="padding:15px 30px;font-size:16px">START INCIDENT</button></div></div></div><div class="footer"><div class="legend"><span><i class="dot" style="background:#e95730"></i>Fire</span><span><i class="dot" style="background:#76b9ee"></i>Water</span><span><i class="dot" style="background:#d7d2ab"></i>Firebreak</span><span><i class="dot" style="background:#f0d9ad"></i>Homes</span></div><div><button id="pause">⏸ Pause</button> <button id="speed">1× Speed</button> <button id="restart">↻ Restart</button> <button id="fullscreen" type="button">⛶ Fullscreen</button><p id="fullHint" role="status" hidden></p></div></div></div><div class="side"><nav class="command-nav" aria-label="Command menu"><button type="button" class="command-tab" data-tab="command" aria-controls="page-command" aria-pressed="true">🎯<span>Command</span></button><button type="button" class="command-tab" data-tab="recruit" aria-controls="page-recruit" aria-pressed="false">🚒<span>Recruit</span></button><button type="button" class="command-tab" data-tab="build" aria-controls="page-build" aria-pressed="false">🏗<span>Build</span></button><button type="button" class="command-tab" data-tab="tactics" aria-controls="page-tactics" aria-pressed="false">🗺<span>Tactics</span></button><button type="button" class="command-tab" data-tab="cheats" aria-controls="page-cheats" aria-pressed="false">⚙<span>Cheats</span></button><button type="button" class="command-tab" data-tab="settings" aria-controls="page-settings" aria-pressed="false">☰<span>Settings</span></button></nav><div id="menuNotice" class="menu-notice" role="status"></div><div class="command-scroll"><section class="command-page" id="page-command" data-page="command" ><div class="panel"><h3>Orders</h3><div class="actions"><button data-order="move">➤ Move</button><button data-order="attack" class="selected">💦 Suppress</button><button data-order="break">⛏ Cut Line</button><button data-order="refill">🚰 Refill</button><button data-order="defend" class="wide">🛡 Defend Location</button></div><div id="orderDescription" class="tips" style="margin-top:10px">Move: select a destination for your crew or engine.</div></div><details class="panel response-units" open>
+.map-zoom{position:absolute;top:8px;right:8px;z-index:5;display:flex;align-items:center;gap:4px;background:#101d25e8;border:1px solid #68818b;border-radius:9px;padding:4px;touch-action:manipulation;pointer-events:auto}.map-zoom button{min-width:34px;min-height:34px;padding:5px 8px;font-size:15px}.map-zoom output{font-size:12px;min-width:40px;text-align:center;color:#ffe0a7;font-weight:700;font-variant-numeric:tabular-nums}.map-zoom button:last-child{font-size:12px}@media(max-height:450px){.map-zoom{top:4px;right:4px}.map-zoom button{min-height:28px;min-width:28px;padding:3px 5px}}</style></head><body><div class="shell"><div class="top"><div><div class="tag">WILDFIRE RESPONSE SIMULATOR</div><div class="brand">🔥 FIRELINE COMMAND <span style="font-size:9px;letter-spacing:0;color:#b4c3be">ZOOM FIX</span></div></div><div class="metrics"><div class="metric"><small>Structures saved</small><strong id="saved">0 / 12</strong></div><div class="metric"><small>Burning acres</small><strong id="burning">0</strong></div><div class="metric"><small>Base funds</small><strong id="funds">$700</strong></div><div class="metric"><small>Income / sec</small><strong id="income">+$1.2</strong></div><div class="metric"><small>Incident</small><strong id="wave">1</strong></div><div class="metric"><small>Time</small><strong id="clock">00:00</strong></div></div></div><div class="layout"><div><div class="mapwrap" id="mapwrap"><canvas id="map" width="2000" height="1300" aria-label="Firefighting strategy game map"></canvas><div class="map-zoom" aria-label="Map zoom controls"><button id="mapZoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button><output id="mapZoomLevel" aria-live="polite">100%</output><button id="mapZoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button><button id="mapZoomFit" type="button" title="Fit entire map">Fit</button></div><div class="overlay" id="overlay"><div class="overlay-inner"><div class="big">🚒🌲</div><h1 id="overlayTitle">HOLD THE FIRELINE</h1><p id="overlayText">Protect at least 8 of 12 homes as wildfire incidents get harder.</p><button class="primary" id="start" style="padding:15px 30px;font-size:16px">START INCIDENT</button></div></div></div><div class="footer"><div class="legend"><span><i class="dot" style="background:#e95730"></i>Fire</span><span><i class="dot" style="background:#76b9ee"></i>Water</span><span><i class="dot" style="background:#d7d2ab"></i>Firebreak</span><span><i class="dot" style="background:#f0d9ad"></i>Homes</span></div><div><button id="pause">⏸ Pause</button> <button id="speed">1× Speed</button> <button id="restart">↻ Restart</button> <button id="fullscreen" type="button">⛶ Fullscreen</button><p id="fullHint" role="status" hidden></p></div></div></div><div class="side"><nav class="command-nav" aria-label="Command menu"><button type="button" class="command-tab" data-tab="command" aria-controls="page-command" aria-pressed="true">🎯<span>Command</span></button><button type="button" class="command-tab" data-tab="recruit" aria-controls="page-recruit" aria-pressed="false">🚒<span>Recruit</span></button><button type="button" class="command-tab" data-tab="build" aria-controls="page-build" aria-pressed="false">🏗<span>Build</span></button><button type="button" class="command-tab" data-tab="tactics" aria-controls="page-tactics" aria-pressed="false">🗺<span>Tactics</span></button><button type="button" class="command-tab" data-tab="cheats" aria-controls="page-cheats" aria-pressed="false">⚙<span>Cheats</span></button><button type="button" class="command-tab" data-tab="settings" aria-controls="page-settings" aria-pressed="false">☰<span>Settings</span></button></nav><div id="menuNotice" class="menu-notice" role="status"></div><div class="command-scroll"><section class="command-page" id="page-command" data-page="command" ><div class="panel"><h3>Orders</h3><div class="actions"><button data-order="move">➤ Move</button><button data-order="attack" class="selected">💦 Suppress</button><button data-order="break">⛏ Cut Line</button><button data-order="refill">🚰 Refill</button><button data-order="defend" class="wide">🛡 Defend Location</button></div><div id="orderDescription" class="tips" style="margin-top:10px">Move: select a destination for your crew or engine.</div></div><details class="panel response-units" open>
   <summary>Response Units</summary>
   <div id="units"></div>
   <div id="xpStatus" class="tips"></div>
@@ -2604,23 +2604,37 @@ if(t.fire>.02)drawWildfire(t,x,y);if(t.smolder>0&&t.revealed){ctx.fillStyle='#ed
 }canvas.addEventListener('contextmenu',event=>event.preventDefault());
 let panDrag=null;const touches=new Map();let pinch=null;
 function clampView(){viewX=Math.max(W/(2*viewZoom),Math.min(W-W/(2*viewZoom),viewX));viewY=Math.max(H/(2*viewZoom),Math.min(H-H/(2*viewZoom),viewY));}
-function zoomBy(f){viewZoom=Math.max(1,Math.min(3,viewZoom*f));clampView();}
+function updateZoomLabel(){const label=$('mapZoomLevel');if(label)label.textContent=Math.round(viewZoom*100)+'%';}
+function zoomBy(f){viewZoom=Math.max(1,Math.min(5,viewZoom*f));clampView();updateZoomLabel();}
 function zoomAt(event,f){
   const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H);
   if(!(scale>0))return;
-  const before=coords(event);
-  if(before.x<0||before.x>W||before.y<0||before.y>H)return;
-  viewZoom=Math.max(1,Math.min(3,viewZoom*f));
-  const after=coords(event);
-  viewX+=before.x-after.x;viewY+=before.y-after.y;clampView();
+  // Clamp the pointer to the visible image, including letterboxed margins.
+  const left=r.left+(r.width-W*scale)/2,top=r.top+(r.height-H*scale)/2;
+  const pointer={clientX:Math.max(left,Math.min(left+W*scale,event.clientX)),clientY:Math.max(top,Math.min(top+H*scale,event.clientY))};
+  const before=coords(pointer);
+  viewZoom=Math.max(1,Math.min(5,viewZoom*f));
+  const after=coords(pointer);
+  viewX+=before.x-after.x;viewY+=before.y-after.y;clampView();updateZoomLabel();
 }
-canvas.addEventListener('wheel',event=>{
-  if(!event.deltaY)return;
-  event.preventDefault();
-  if(dragSelection||lineDrag||panDrag||pinch)return;
-  const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?canvas.clientHeight:1);
-  zoomAt(event,Math.exp(-Math.max(-240,Math.min(240,pixels))*.0025));
-},{passive:false});
+function handleMapWheel(event){
+  const delta=Number(event.deltaY)||-(Number(event.wheelDelta)||0);
+  if(!delta)return;
+  if(event.cancelable!==false)event.preventDefault();
+  // Recover from abandoned drags instead of permanently disabling zoom.
+  if(event.buttons){if(dragSelection||lineDrag||panDrag)return;}
+  else{dragSelection=null;lineDrag=null;panDrag=null;}
+  if(pinch&&touches.size>=2)return;
+  if(pinch){pinch=null;touches.clear();}
+  const pixels=delta*(event.deltaMode===1?16:event.deltaMode===2?Math.max(100,canvas.clientHeight):1);
+  const magnitude=Math.max(.035,Math.min(.65,Math.abs(pixels)*.0035));
+  zoomAt(event,Math.exp(-Math.sign(pixels)*magnitude));
+}
+// Capture wheel events on the entire map wrapper, including overlays.
+$('mapwrap').addEventListener('wheel',handleMapWheel,{passive:false,capture:true});
+$('mapZoomIn').onclick=()=>zoomBy(1.3);
+$('mapZoomOut').onclick=()=>zoomBy(1/1.3);
+$('mapZoomFit').onclick=()=>{viewZoom=1;viewX=W/2;viewY=H/2;updateZoomLabel();};
 canvas.addEventListener('pointerdown',event=>{
   if(event.pointerType==='touch'){touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===2){const [a,b]=touches.values();pinch={distance:dist(a.x,a.y,b.x,b.y),zoom:viewZoom};dragSelection=null;panDrag=null;canvas.setPointerCapture?.(event.pointerId);return;}}
   if(panMode){panDrag={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture?.(event.pointerId);return;}
@@ -2639,7 +2653,7 @@ canvas.addEventListener('pointerdown',event=>{
 });
 canvas.addEventListener('pointermove',event=>{
   if(touches.has(event.pointerId))touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
-  if(pinch&&touches.size>=2){const [a,b]=touches.values();viewZoom=Math.max(1,Math.min(3,pinch.zoom*dist(a.x,a.y,b.x,b.y)/Math.max(1,pinch.distance)));clampView();return;}
+  if(pinch&&touches.size>=2){const [a,b]=touches.values();viewZoom=Math.max(1,Math.min(5,pinch.zoom*dist(a.x,a.y,b.x,b.y)/Math.max(1,pinch.distance)));clampView();updateZoomLabel();return;}
   if(panDrag?.id===event.pointerId){const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H)*viewZoom;viewX-=(event.clientX-panDrag.x)/scale;viewY-=(event.clientY-panDrag.y)/scale;panDrag.x=event.clientX;panDrag.y=event.clientY;clampView();return;}
   if(lineDrag?.id===event.pointerId){const p=coords(event),last=lineDrag.points.at(-1);if(p.x>=0&&p.x<W&&p.y>=0&&p.y<H&&dist(p.x,p.y,last.x,last.y)>8&&lineDrag.points.length<500)lineDrag.points.push(p);return;}
   if(!dragSelection||event.pointerId!==dragSelection.id)return;
@@ -2808,7 +2822,7 @@ $('weatherCheat').onsubmit=e=>{e.preventDefault();if(!cheatsUnlocked||!started||
 $('resumeWeather').onclick=()=>{if(!cheatsUnlocked)return;windLock=false;spreadScale=1;nextWindShift=elapsed;refreshUI();};
 $('smokeToggle').onclick=()=>{smokeOn=!smokeOn;};
 $('coverageToggle').onclick=()=>{coverageOn=!coverageOn;};
-$('miniMap').onclick=e=>{const r=$('miniMap').getBoundingClientRect();viewZoom=Math.max(1.5,viewZoom);viewX=(e.clientX-r.left)/r.width*W;viewY=(e.clientY-r.top)/r.height*H;clampView();drawMinimap();};
+$('miniMap').onclick=e=>{const r=$('miniMap').getBoundingClientRect();viewZoom=Math.max(1.5,viewZoom);updateZoomLabel();viewX=(e.clientX-r.left)/r.width*W;viewY=(e.clientY-r.top)/r.height*H;clampView();drawMinimap();};
 $('storeGroup').onclick=()=>{controlGroups[$('groupNumber').value]=[...selectedGroup];msg('Control group saved.');};
 $('recallGroup').onclick=()=>selectUnits(controlGroups[$('groupNumber').value]||[]);
 $('aidPackage').onchange=()=>refreshUI();
@@ -2857,7 +2871,7 @@ $('cheatContain').onclick=()=>{
 };
 $('airdrop').onclick=()=>{if(funds<airDropCost||ended||!started||airDropSecondsLeft()||waterDropFlight)return;buildingMode=null;document.querySelectorAll('[data-build]').forEach(b=>b.classList.remove('selected'));airDrop=true;msg('Select a target for the one-time water drop.')};document.querySelectorAll('[data-build]').forEach(b=>b.onclick=()=>{if(ended||!started||funds<buildingCost(b.dataset.build))return;buildingMode=b.dataset.build;airDrop=false;document.querySelectorAll('[data-build]').forEach(bb=>bb.classList.toggle('selected',bb===b));msg('Tap open ground to place '+BUILDINGS[buildingMode].name+'.');refreshUI()});$('cancelBuild').onclick=()=>{buildingMode=null;document.querySelectorAll('[data-build]').forEach(b=>b.classList.remove('selected'));refreshUI()};$('start').onclick=()=>{if(ended)reset();started=true;paused=false;$('overlay').classList.add('hidden');$('pause').textContent='⏸ Pause';refreshUI()};$('pause').onclick=()=>{if(!started||ended)return;paused=!paused;$('pause').textContent=paused?'▶ Resume':'⏸ Pause';msg(paused?'Simulation paused.':'Simulation resumed.')};$('speed').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=speed+'× Speed'};$('restart').onclick=()=>{if(!started||ended||confirm('Restart the current operation?'))reset()};const fullButton=$('fullscreen'),fullHint=$('fullHint');
 $('zoomIn').onclick=()=>zoomBy(1.25);$('zoomOut').onclick=()=>zoomBy(.8);
-$('resetView').onclick=()=>{viewZoom=1;viewX=W/2;viewY=H/2;};
+$('resetView').onclick=()=>{viewZoom=1;viewX=W/2;viewY=H/2;updateZoomLabel();};
 $('panToggle').onclick=()=>{panMode=!panMode;$('panToggle').classList.toggle('selected',panMode);};
 $('forecastToggle').onclick=()=>{forecastOn=!forecastOn;$('forecastToggle').classList.toggle('selected',forecastOn);};
 $('terrainToggle').onclick=()=>{terrainOn=!terrainOn;$('terrainToggle').classList.toggle('selected',terrainOn);};
