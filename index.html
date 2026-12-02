@@ -1788,6 +1788,7 @@ function updateUnit(u,dt,hasFire=tiles.some(t=>t.fire>.02)){
       planPerimeter(u);
     }
   }
+  if(u.type==='crew'&&u.water<=0)updateSharedHose(u,dt);
   if(u.capacity&&u.water<=0&&u.mode!=='refill'){
     u.resume={mode:u.mode,tx:u.tx,ty:u.ty};
     sendForWater(u);
@@ -1870,7 +1871,7 @@ function updateUnit(u,dt,hasFire=tiles.some(t=>t.fire>.02)){
 
   u.hydrantPumping=u.type==='engine'&&['auto','defend'].includes(u.mode)&&Boolean(positionTile(u.x,u.y)?.hydrant)&&dist(u.x,u.y,u.tx,u.ty)<=8;
   if(u.hydrantPumping)u.water=Math.min(u.capacity,u.water+dt*36);
-  if(u.type==='crew'&&['auto','defend','attack'].includes(u.mode)){const supplier=units.filter(v=>['engine','tender'].includes(v.type)&&v.health>0&&v.mode!=='refill'&&v.water>15&&dist(u.x,u.y,v.x,v.y)<120).sort((a,b)=>dist(u.x,u.y,a.x,a.y)-dist(u.x,u.y,b.x,b.y))[0];u.hoseSupplier=supplier?units.indexOf(supplier):-1;if(supplier){const amount=Math.min(u.capacity-u.water,supplier.water-15,dt*12);u.water+=amount;if(!unlimitedWater)supplier.water-=amount;}}
+  if(u.type==='crew')updateSharedHose(u,dt);
   if(u.type==='crew'){for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const t=at(Math.floor(u.x/C)+x,Math.floor(u.y/C)+y);if(t?.smolder>0&&u.water>0){t.smolder=0;t.wet=Math.max(t.wet,8);if(!unlimitedWater)u.water=Math.max(0,u.water-2);setXP(u,u.xp+1);}}}
   if(!isAir(u)&&u.capacity&&u.mode!=='refill'&&riverbank(positionTile(u.x,u.y))){
     u.water=Math.min(u.capacity,u.water+dt*12);
@@ -2450,8 +2451,52 @@ uiTimer+=dt;if(uiTimer>=.18){uiTimer=0;refreshUI()}}function end(){
   $('start').textContent='PLAY AGAIN';
   $('overlay').classList.remove('hidden');
 }
+// Shared progressive hose network: tile paths, finite crew inventory and common water supply.
+function hoseSafe(t){return groundPassable(t)&&t.fire<=.02&&!buildings.some(b=>positionTile(b.x,b.y)===t);}
+function hosePath(start,goal,maxTiles){
+  if(!hoseSafe(start)||!hoseSafe(goal))return null;
+  const q=[start],parent=new Map([[start,null]]),depth=new Map([[start,0]]);
+  for(let i=0;i<q.length;i++){const t=q[i];if(t===goal){const path=[];for(let p=t;p;p=parent.get(p))path.push({x:p.x,y:p.y});return path.reverse();}
+    if(depth.get(t)>=maxTiles)continue;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=at(t.x+dx,t.y+dy);if(hoseSafe(n)&&!parent.has(n)){parent.set(n,t);depth.set(n,depth.get(t)+1);q.push(n);}}
+  }return null;
+}
+function hoseConnected(u,seen=new Set()){
+  if(!u||u.health<=0||u.aidReleased||u.carriedBy!=null||seen.has(u))return null;
+  if(['engine','tender'].includes(u.type))return u.mode!=='refill'&&u.mode!=='retreat'&&u.water>15?u:null;
+  if(u.type!=='crew'||!['auto','attack','defend'].includes(u.mode)||u.resting||!u.hosePath?.length)return null;
+  seen.add(u);
+  const p=u.hosePath,source=units[u.hoseSupplier],a=p[0],b=p[p.length-1];
+  if(!source||positionTile(source.x,source.y)!==at(a.x,a.y)||positionTile(u.x,u.y)!==at(b.x,b.y)||p.some(t=>!hoseSafe(at(t.x,t.y))))return null;
+  return hoseConnected(source,seen);
+}
+function updateSharedHose(u,dt){
+  if(!['auto','attack','defend'].includes(u.mode)||u.resting){u.hoseSupplier=-1;u.hoseCharged=false;return;}
+  const here=positionTile(u.x,u.y),limit=u.model==='hotshot'?18:12;
+  let root=hoseConnected(u);
+  if(!root&&elapsed>=(u.hoseRetry||0)){
+    u.hoseRetry=elapsed+.65;u.hoseSupplier=-1;
+    const sources=units.filter(v=>v!==u&&hoseConnected(v)&&dist(v.x,v.y,u.x,u.y)<=limit*C).sort((a,b)=>dist(a.x,a.y,u.x,u.y)-dist(b.x,b.y,u.x,u.y));
+    for(const v of sources){
+      // Reject dependencies that would loop through this crew.
+      if(!hoseConnected(v,new Set([u])))continue;
+      const path=hosePath(positionTile(v.x,v.y),here,limit);
+      if(!path)continue;
+      u.hosePath=path;u.hoseSupplier=units.indexOf(v);root=hoseConnected(u);if(root)break;
+    }
+  }
+  u.hoseCharged=!!root;
+  if(root){const amount=Math.max(0,Math.min(u.capacity-u.water,unlimitedWater?Infinity:root.water-15,dt*12));u.water+=amount;if(!unlimitedWater)root.water-=amount;}
+}
+function drawSharedHoses(){
+  for(const u of units){if(u.type!=='crew'||!u.hosePath?.length)continue;
+    const path=u.hosePath;ctx.save();ctx.beginPath();path.forEach((p,i)=>{const x=p.x*C+C/2,y=p.y*C+C/2;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+    ctx.strokeStyle='#392e22';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle=hoseConnected(u)?'#ecc259':path.some(p=>at(p.x,p.y)?.fire>.02)?'#ba4942':'#888888';ctx.lineWidth=2;ctx.stroke();
+    if(hoseConnected(u)){const p=path[path.length-1];ctx.fillStyle='#e7e3d5';ctx.fillRect(p.x*C+C/2-2,p.y*C+C/2-2,4,4);}ctx.restore();
+  }
+}
 function drawEngineStreams(){
-  for(const u of units){const v=units[u.hoseSupplier];if(u.type!=='crew'||u.health<=0||!['auto','defend','attack'].includes(u.mode)||!v||v.health<=0||v.water<=15||dist(u.x,u.y,v.x,v.y)>=120)continue;ctx.save();ctx.beginPath();ctx.moveTo(v.x,v.y);ctx.quadraticCurveTo((v.x+u.x)/2+8,(v.y+u.y)/2+10,u.x,u.y);ctx.strokeStyle='#3c3021';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ecc259';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
+  drawSharedHoses();
   for(const unit of units){
     const stream=unit.waterStream;
     if(unit.health<=0||!stream||elapsed>=stream.until)continue;
