@@ -763,6 +763,29 @@ function lineTiles(points){
     add();while(x!==gx||y!==gy){if(x!==gx){x+=Math.sign(gx-x);add();}if(y!==gy){y+=Math.sign(gy-y);add();}}
   }return result.slice(0,400);
 }
+// Partition the drawn line into contiguous, balanced work sections, then match
+// resources to sections by shortest reachable approach, independent of selection order.
+function assignDozerSegments(safe,eligible){
+  const count=Math.min(safe.length,eligible.length);
+  const segments=Array.from({length:count},(_,i)=>safe.slice(Math.floor(i*safe.length/count),Math.floor((i+1)*safe.length/count)));
+  const choices=[];
+  for(const u of eligible){
+    const reach=u.type==='dozer'?dozerReachable(u):null;
+    for(let i=0;i<segments.length;i++){
+      const list=segments[i],a=list[0],b=list[list.length-1];
+      const cost=p=>{const t=at(p.x,p.y);return reach?(reach.get(t)??Infinity)*C:dist(u.x,u.y,p.x*C+C/2,p.y*C+C/2);};
+      const forward=cost(a),reverse=cost(b);
+      if(!Number.isFinite(Math.min(forward,reverse)))continue;
+      choices.push({u,i,cost:Math.min(forward,reverse),reverse:reverse<forward});
+    }
+  }
+  // When spread out, assign the closest reachable segment first. When grouped,
+  // keep the same even partition and use distance only to avoid needless crossing.
+  choices.sort((a,b)=>a.cost-b.cost||a.i-b.i||units.indexOf(a.u)-units.indexOf(b.u));
+  const used=new Set(),taken=new Set(),jobs=[];
+  for(const c of choices){if(used.has(c.u)||taken.has(c.i))continue;used.add(c.u);taken.add(c.i);jobs.push({u:c.u,list:c.reverse?[...segments[c.i]].reverse():segments[c.i]});}
+  return jobs;
+}
 function assignCustomLine(points,burn=false){
   const path=lineTiles(points);
   const eligible=[...selectedGroup].map(i=>units[i]).filter(u=>u&&u.health>0&&['crew','dozer'].includes(u.type)&&(!burn||u.type==='crew'));
@@ -770,8 +793,9 @@ function assignCustomLine(points,burn=false){
   const safe=path.filter(p=>{const t=at(p.x,p.y);return dozerLineSafe(t)&&!t.structure&&!t.airport&&!t.water&&!t.road&&(burn||(!t.break&&!t.burnt&&t.fuel>0));});
   if(!safe.length){msg('No safe line tiles selected.');return;}
   if(burn&&safe.some(p=>!spreadNeighbors.slice(0,4).some(([dx,dy])=>{const t=at(p.x+dx,p.y+dy);return t?.break||t?.road;}))){msg('Simulated burnout requires every target tile adjacent to an existing barrier.');return;}
-  eligible.forEach((u,i)=>{const list=safe.slice(Math.floor(i*safe.length/eligible.length),Math.floor((i+1)*safe.length/eligible.length));if(!list.length)return;if(u.type==='dozer'){u.dozerJob=null;u.dozerMode='custom';u.dozerWork=0;}u.customLine={points:list,burn,index:0,work:0,stall:0};u.perimeter=null;u.perimeterPlan=null;u.mode='move';u.route=null;u.routeGoal=null;});
-  msg((burn?'Controlled burnout':'Custom fireline')+' assigned to '+eligible.length+' selected resources.');
+  const jobs=!burn&&eligible.some(u=>u.type==='dozer')?assignDozerSegments(safe,eligible):eligible.map((u,i)=>({u,list:safe.slice(Math.floor(i*safe.length/eligible.length),Math.floor((i+1)*safe.length/eligible.length))})).filter(j=>j.list.length);
+  for(const {u,list} of jobs){if(u.type==='dozer'){u.dozerJob=null;u.dozerSavedJob=null;u.dozerRing=null;u.dozerMode='custom';u.dozerWork=0;u.dozerStall=0;u.dozerBlocked=0;u.dozerAvoid={};u.safetyResume=null;}u.customLine={points:list,burn,index:0,work:0,stall:0};u.perimeter=null;u.perimeterPlan=null;u.mode='move';u.route=null;u.routeGoal=null;u.routeRetry=0;}
+  msg((burn?'Controlled burnout':'Custom fireline')+' assigned to '+jobs.length+' selected resources.'+(jobs.length<Math.min(eligible.length,safe.length)?' Some sections have no reachable approach.':''));
 }
 function updateCustomLine(u,dt,perks){
   const l=u.customLine;if(!l)return false;
